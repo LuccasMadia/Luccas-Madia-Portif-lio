@@ -1,0 +1,94 @@
+/* ---------- grade de fotos e depoimentos ---------- */
+.client-media {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 20px;
+}
+
+.client-media__card {
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+}
+
+.client-media__thumb {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  background: var(--bg-alt);
+}
+
+.client-media__image,
+.client-media__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: #000;
+}
+
+.client-media__image {
+  background: none;
+}
+
+.client-media__tag {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  padding: 5px 10px;
+  border-radius: 99px;
+  background: rgba(0, 0, 0, 0.55);
+  color: var(--text);
+  font-size: 0.7rem;
+  pointer-events: none;
+}
+
+.client-media__play {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 68px;
+  height: 68px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(45, 212, 191, 0.92);
+  box-shadow: 0 0 0 10px rgba(45, 212, 191, 0.18);
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.client-media__play::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-35%, -50%);
+  border-left: 20px solid #0d1f1c;
+  border-top: 12px solid transparent;
+  border-bottom: 12px solid transparent;
+}
+
+.client-media__play:hover,
+.client-media__play:focus-visible {
+  transform: scale(1.08);
+  box-shadow: 0 0 0 14px rgba(45, 212, 191, 0.22);
+}
+
+.client-media__caption {
+  padding: 14px 16px;
+}
+
+.client-media__caption strong {
+  font-weight: 600;
+}
+
+.client-media__caption span {
+  display: block;
+  margin-top: 4px;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
