@@ -44,7 +44,12 @@ Mostrar prova social real no portfólio: quem chega no site vê que negócios de
 
 O visual exato (seguir a identidade atual: tipografia Alice, cores e animações do site), o layout responsivo da grade e o formato dos vídeos (webm/mp4 comprimido).
 
+## Links e referência visual (aprovados)
+
+- `profileUrl`: https://share.google/y5GVilCadsr4iO1fs
+- `writeReviewUrl`: https://g.page/r/CdRYSnNP5nGoEBM/review
+- Mockup aprovado: rótulo "Clientes", título "Quem já trabalha comigo" e frase de apoio; grade de cartões 4:5 (selo "Foto" ou "Depoimento · duração", legenda com negócio e serviço); faixa de resumo com "G", nota grande, estrelas, total e os dois botões ("Deixe sua avaliação" preenchido); cartões de avaliação em `--bg-alt-2` com estrelas, texto, avatar com a inicial, nome e mês/ano.
+
 ## Pendente do usuário
 
-- Link do perfil no Google e link direto para avaliar
 - Fotos, vídeos e as avaliações atuais (até chegarem, o código fica pronto com as listas vazias, então a seção não aparece)
