@@ -13,10 +13,10 @@ const reviewsWith = (n) => ({ items: Array.from({ length: n }, (_, i) => review(
 const photo = { id: 'm1', type: 'photo', src: 'x.jpg', business: 'B', service: 'S' };
 
 describe('clientsData', () => {
-  it('requires at least 3 reviews to show the reviews block', () => {
-    expect(MIN_REVIEWS).toBe(3);
-    expect(shouldShowReviews(reviewsWith(2))).toBe(false);
-    expect(shouldShowReviews(reviewsWith(3))).toBe(true);
+  it('requires at least 2 reviews to show the reviews block', () => {
+    expect(MIN_REVIEWS).toBe(2);
+    expect(shouldShowReviews(reviewsWith(1))).toBe(false);
+    expect(shouldShowReviews(reviewsWith(2))).toBe(true);
   });
 
   it('shows the media block only with at least one item', () => {
@@ -26,9 +26,9 @@ describe('clientsData', () => {
 
   it('has content when either block would show', () => {
     expect(hasClientsContent([], reviewsWith(0))).toBe(false);
-    expect(hasClientsContent([], reviewsWith(2))).toBe(false);
+    expect(hasClientsContent([], reviewsWith(1))).toBe(false);
     expect(hasClientsContent([photo], reviewsWith(0))).toBe(true);
-    expect(hasClientsContent([], reviewsWith(3))).toBe(true);
+    expect(hasClientsContent([], reviewsWith(2))).toBe(true);
   });
 
   it('formats the rating with a decimal comma', () => {

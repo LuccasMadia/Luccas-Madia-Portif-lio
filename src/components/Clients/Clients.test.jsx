@@ -13,12 +13,12 @@ const reviewsWith = (n) => ({
 
 describe('Clients', () => {
   it('renders nothing when there is no media and too few reviews', () => {
-    const { container } = render(<Clients media={[]} reviews={reviewsWith(2)} />);
+    const { container } = render(<Clients media={[]} reviews={reviewsWith(1)} />);
     expect(container).toBeEmptyDOMElement();
   });
 
   it('shows the media grid but hides reviews below the minimum', () => {
-    const { container } = render(<Clients media={[photo]} reviews={reviewsWith(2)} />);
+    const { container } = render(<Clients media={[photo]} reviews={reviewsWith(1)} />);
     expect(container.querySelector('section#clientes')).not.toBeNull();
     expect(screen.getByRole('heading', { name: 'Quem já trabalha comigo' })).toBeInTheDocument();
     expect(screen.getByText('Rango do Bicho')).toBeInTheDocument();
@@ -26,7 +26,7 @@ describe('Clients', () => {
   });
 
   it('shows only the reviews block when there is no media', () => {
-    render(<Clients media={[]} reviews={reviewsWith(3)} />);
+    render(<Clients media={[]} reviews={reviewsWith(2)} />);
     expect(screen.getByRole('link', { name: 'Deixe sua avaliação' })).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /Assistir depoimento/ })).toBeNull();
     expect(screen.queryByRole('list', { name: 'Fotos e depoimentos' })).toBeNull();

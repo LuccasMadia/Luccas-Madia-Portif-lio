@@ -195,7 +195,7 @@ export const clientMedia = [
 ];
 
 // ATUALIZAR À MÃO: nota, total e avaliações não se atualizam sozinhos.
-// Copie do perfil no Google. O bloco só aparece com 3 avaliações ou mais.
+// Copie do perfil no Google. O bloco só aparece com 2 avaliações ou mais.
 // Formato de cada avaliação: { id, author, rating: 1-5, text, date: 'YYYY-MM' }
 export const googleReviews = {
   // copiado em 09/12/2026

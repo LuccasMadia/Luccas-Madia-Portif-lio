@@ -1,7 +1,7 @@
 // Regras da seção Clientes: o que aparece e como os valores são exibidos.
 
 // abaixo disso o bloco de avaliações fica escondido, para não parecer vazio
-export const MIN_REVIEWS = 3;
+export const MIN_REVIEWS = 2;
 
 export const shouldShowReviews = (reviews) => reviews.items.length >= MIN_REVIEWS;
 
