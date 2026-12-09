@@ -1,6 +1,27 @@
+import { LogoLoop } from '../LogoLoop/LogoLoop';
 import { formatMonthYear, formatRating, renderStars } from './clientsData';
 
 const external = { target: '_blank', rel: 'noopener noreferrer' };
+
+function renderReview(review) {
+  return (
+    <article className="google-reviews__card">
+      <div className="google-reviews__stars" role="img" aria-label={`Nota ${review.rating} de 5`}>
+        {renderStars(review.rating)}
+      </div>
+      <p className="google-reviews__text">{`“${review.text}”`}</p>
+      <div className="google-reviews__author">
+        <span className="google-reviews__avatar" aria-hidden="true">
+          {review.author.charAt(0).toUpperCase()}
+        </span>
+        <div>
+          <strong>{review.author}</strong>
+          <span className="google-reviews__date">{formatMonthYear(review.date)}</span>
+        </div>
+      </div>
+    </article>
+  );
+}
 
 export function GoogleReviews({ reviews }) {
   const rating = formatRating(reviews.rating);
@@ -30,25 +51,19 @@ export function GoogleReviews({ reviews }) {
         </div>
       </div>
 
-      <ul className="google-reviews__list">
-        {reviews.items.map((review) => (
-          <li key={review.id} className="google-reviews__card">
-            <div className="google-reviews__stars" role="img" aria-label={`Nota ${review.rating} de 5`}>
-              {renderStars(review.rating)}
-            </div>
-            <p className="google-reviews__text">{`“${review.text}”`}</p>
-            <div className="google-reviews__author">
-              <span className="google-reviews__avatar" aria-hidden="true">
-                {review.author.charAt(0).toUpperCase()}
-              </span>
-              <div>
-                <strong>{review.author}</strong>
-                <span className="google-reviews__date">{formatMonthYear(review.date)}</span>
-              </div>
-            </div>
-          </li>
-        ))}
-      </ul>
+      {/* mesma faixa girando da seção de tecnologias; pausa com o mouse em cima para dar tempo de ler */}
+      <LogoLoop
+        logos={reviews.items}
+        renderItem={renderReview}
+        speed={40}
+        direction="left"
+        gap={20}
+        pauseOnHover
+        fadeOut
+        fadeOutColor="var(--bg)"
+        className="google-reviews__loop"
+        ariaLabel="Avaliações de clientes no Google"
+      />
     </div>
   );
 }

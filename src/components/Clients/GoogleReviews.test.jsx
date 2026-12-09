@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import { GoogleReviews } from './GoogleReviews';
 
 const reviews = {
@@ -31,12 +31,15 @@ describe('GoogleReviews', () => {
     expect(profile).toHaveAttribute('target', '_blank');
   });
 
-  it('renders every review with author and month', () => {
+  it('scrolls every review with author and month in a looping strip', () => {
     render(<GoogleReviews reviews={reviews} />);
+    const strip = screen.getByRole('region', { name: 'Avaliações de clientes no Google' });
+    // a faixa repete a lista para girar sem emenda; só a primeira cópia é lida por leitores de tela
+    const [firstCopy] = within(strip).getAllByRole('list');
     ['Mariana S.', 'Adriana C.', 'Rafael T.'].forEach((author) => {
-      expect(screen.getByText(author)).toBeInTheDocument();
+      expect(within(firstCopy).getByText(author)).toBeInTheDocument();
     });
-    expect(screen.getByText('novembro de 2026')).toBeInTheDocument();
-    expect(screen.getByText('“Ótimo atendimento.”')).toBeInTheDocument();
+    expect(within(firstCopy).getByText('novembro de 2026')).toBeInTheDocument();
+    expect(within(firstCopy).getByText('“Ótimo atendimento.”')).toBeInTheDocument();
   });
 });

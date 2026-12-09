@@ -171,19 +171,17 @@
   gap: 10px;
 }
 
-.google-reviews__list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: 20px;
+/* faixa girando: cartões de largura fixa, todos da altura do mais alto */
+.google-reviews__loop .logoloop__list,
+.google-reviews__loop .logoloop__item {
+  align-items: stretch;
 }
 
 .google-reviews__card {
   display: flex;
   flex-direction: column;
   gap: 14px;
+  width: 320px;
   padding: 22px;
   border-radius: 18px;
   background: var(--bg-alt-2);
@@ -221,8 +219,8 @@
 }
 
 @media (max-width: 480px) {
-  .google-reviews__list {
-    grid-template-columns: 1fr;
+  .google-reviews__card {
+    width: 270px;
   }
   .google-reviews__summary {
     padding: 20px;
