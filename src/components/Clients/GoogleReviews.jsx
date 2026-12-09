@@ -1,0 +1,54 @@
+import { formatMonthYear, formatRating, renderStars } from './clientsData';
+
+const external = { target: '_blank', rel: 'noopener noreferrer' };
+
+export function GoogleReviews({ reviews }) {
+  const rating = formatRating(reviews.rating);
+
+  return (
+    <div className="google-reviews">
+      <div className="google-reviews__summary">
+        <div className="google-reviews__score">
+          <span className="google-reviews__logo" aria-hidden="true">
+            G
+          </span>
+          <span className="google-reviews__rating">{rating}</span>
+          <div>
+            <div className="google-reviews__stars" role="img" aria-label={`Nota ${rating} de 5`}>
+              {renderStars(reviews.rating)}
+            </div>
+            <div className="google-reviews__total">{`${reviews.total} avaliações no Google`}</div>
+          </div>
+        </div>
+        <div className="google-reviews__actions">
+          <a href={reviews.profileUrl} className="btn btn--outline" {...external}>
+            Ver no Google
+          </a>
+          <a href={reviews.writeReviewUrl} className="btn btn--primary" {...external}>
+            Deixe sua avaliação
+          </a>
+        </div>
+      </div>
+
+      <ul className="google-reviews__list">
+        {reviews.items.map((review) => (
+          <li key={review.id} className="google-reviews__card">
+            <div className="google-reviews__stars" role="img" aria-label={`Nota ${review.rating} de 5`}>
+              {renderStars(review.rating)}
+            </div>
+            <p className="google-reviews__text">{`“${review.text}”`}</p>
+            <div className="google-reviews__author">
+              <span className="google-reviews__avatar" aria-hidden="true">
+                {review.author.charAt(0).toUpperCase()}
+              </span>
+              <div>
+                <strong>{review.author}</strong>
+                <span className="google-reviews__date">{formatMonthYear(review.date)}</span>
+              </div>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
