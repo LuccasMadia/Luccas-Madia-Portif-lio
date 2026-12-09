@@ -31,6 +31,13 @@ import servicoPlacas from '../assets/services/placas-nfc.webp';
 import servicoAutomacao from '../assets/services/automacao.webp';
 import servicoGoogle from '../assets/services/google-meu-negocio.webp';
 
+import realFoto1 from '../assets/clientes/foto-1104.jpg';
+import realFoto2 from '../assets/clientes/foto-1106.jpg';
+import houseVideo from '../assets/clientes/video-0805.mp4';
+import housePoster from '../assets/clientes/video-0805-poster.jpg';
+import leoVideo from '../assets/clientes/video-0868.mp4';
+import leoPoster from '../assets/clientes/video-0868-poster.jpg';
+
 export const about = {
   name: 'Luccas Madia',
   company: 'Madia Consultoria',
@@ -164,7 +171,28 @@ export const skills = [
 // Fotos (donos/funcionários com a placa NFC) e depoimentos em vídeo.
 // Arquivos em src/assets/clientes/. Formato de cada item:
 // { id, type: 'photo' | 'video', src, poster?, duration?: '0:42', business, person?, service }
-export const clientMedia = [];
+export const clientMedia = [
+  {
+    id: 'house-video',
+    type: 'video',
+    src: houseVideo,
+    poster: housePoster,
+    duration: '0:13',
+    business: 'House Hamburgueria',
+    service: 'Placa NFC',
+  },
+  { id: 'real-foto-1', type: 'photo', src: realFoto1, business: 'Real Assessoria', service: 'Placa NFC' },
+  {
+    id: 'leo-video',
+    type: 'video',
+    src: leoVideo,
+    poster: leoPoster,
+    duration: '0:14',
+    business: 'Leo Espetos',
+    service: 'Placa NFC',
+  },
+  { id: 'real-foto-2', type: 'photo', src: realFoto2, business: 'Real Assessoria', service: 'Placa NFC' },
+];
 
 // ATUALIZAR À MÃO: nota, total e avaliações não se atualizam sozinhos.
 // Copie do perfil no Google. O bloco só aparece com 3 avaliações ou mais.
