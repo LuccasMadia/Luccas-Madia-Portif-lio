@@ -11,9 +11,19 @@ const NAV_ITEMS = [
   { id: 'contato', label: 'Contato' },
 ];
 
-export function Header({ name }) {
+const CLIENTS_ITEM = { id: 'clientes', label: 'Clientes' };
+
+// "Clientes" só entra no menu quando a seção tem conteúdo (ela some sem fotos nem avaliações)
+function navItemsFor(showClients) {
+  if (!showClients) return NAV_ITEMS;
+  const afterProjects = NAV_ITEMS.findIndex((item) => item.id === 'projetos') + 1;
+  return [...NAV_ITEMS.slice(0, afterProjects), CLIENTS_ITEM, ...NAV_ITEMS.slice(afterProjects)];
+}
+
+export function Header({ name, showClients = false }) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const activeId = useActiveSection(NAV_ITEMS.map((item) => item.id));
+  const navItems = navItemsFor(showClients);
+  const activeId = useActiveSection(navItems.map((item) => item.id));
 
   const closeMenu = () => setIsMenuOpen(false);
   const isHome = typeof window !== 'undefined' && window.location.pathname === '/';
@@ -40,7 +50,7 @@ export function Header({ name }) {
         </a>
         <div className="header__actions">
           <nav className={`header__nav ${isMenuOpen ? 'header__nav--open' : ''}`}>
-            {NAV_ITEMS.map((item) => (
+            {navItems.map((item) => (
               <a
                 key={item.id}
                 href={isHome ? `#${item.id}` : `/#${item.id}`}

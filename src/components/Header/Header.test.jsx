@@ -10,6 +10,14 @@ describe('Header', () => {
     });
   });
 
+  it('shows the Clientes link only when the section has content', () => {
+    const { rerender } = render(<Header name="Luccas Madia" />);
+    expect(screen.queryByRole('link', { name: 'Clientes' })).toBeNull();
+
+    rerender(<Header name="Luccas Madia" showClients />);
+    expect(screen.getByRole('link', { name: 'Clientes' })).toHaveAttribute('href', '#clientes');
+  });
+
   it('toggles the mobile menu when the hamburger button is clicked', () => {
     render(<Header name="Luccas Madia" />);
     const toggle = screen.getByRole('button', { name: 'Abrir menu' });

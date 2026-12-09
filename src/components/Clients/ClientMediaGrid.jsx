@@ -42,7 +42,7 @@ function VideoThumb({ item }) {
 
 export function ClientMediaGrid({ media }) {
   return (
-    <ul className="client-media">
+    <ul className="client-media" aria-label="Fotos e depoimentos">
       {media.map((item) => {
         const isVideo = item.type === 'video';
         const tag = isVideo ? ['Depoimento', item.duration].filter(Boolean).join(' · ') : 'Foto';
