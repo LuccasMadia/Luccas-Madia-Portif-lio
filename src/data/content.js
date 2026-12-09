@@ -198,11 +198,27 @@ export const clientMedia = [
 // Copie do perfil no Google. O bloco só aparece com 3 avaliações ou mais.
 // Formato de cada avaliação: { id, author, rating: 1-5, text, date: 'YYYY-MM' }
 export const googleReviews = {
-  rating: 0,
-  total: 0,
+  // copiado em 09/12/2026
+  rating: 5,
+  total: 2,
   profileUrl: 'https://share.google/y5GVilCadsr4iO1fs',
   writeReviewUrl: 'https://g.page/r/CdRYSnNP5nGoEBM/review',
-  items: [],
+  items: [
+    {
+      id: 'janaina-souza',
+      author: 'Janaina Souza',
+      rating: 5,
+      text: 'Excelente trabalho! Fiquei muito satisfeita com o resultado da placa. Serviço de qualidade, capricho, atenção e profissionalismo. Recomendo de olhos fechados! 👏😊',
+      date: '2026-11',
+    },
+    {
+      id: 'janaina-vilela',
+      author: 'Janaina Vilela',
+      rating: 5,
+      text: 'Excelente profissional, atencioso gostei muito serviço parabéns luccas',
+      date: '2026-11',
+    },
+  ],
 };
 
 export const socials = {
