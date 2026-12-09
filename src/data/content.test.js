@@ -1,6 +1,15 @@
-import { about, services, projects, skills, socials } from './content';
+import { about, services, projects, skills, socials, clientMedia, googleReviews } from './content';
 
 describe('content data', () => {
+  it('exports client media and manually kept Google reviews', () => {
+    expect(Array.isArray(clientMedia)).toBe(true);
+    expect(googleReviews.profileUrl).toBe('https://share.google/y5GVilCadsr4iO1fs');
+    expect(googleReviews.writeReviewUrl).toBe('https://g.page/r/CdRYSnNP5nGoEBM/review');
+    googleReviews.items.forEach((item) => {
+      expect(item.date).toMatch(/^\d{4}-\d{2}$/);
+    });
+  });
+
   it('exports a well-formed about object', () => {
     expect(about).toMatchObject({
       name: expect.any(String),

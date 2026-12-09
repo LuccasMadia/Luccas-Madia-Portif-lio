@@ -161,6 +161,22 @@ export const skills = [
   },
 ];
 
+// Fotos (donos/funcionários com a placa NFC) e depoimentos em vídeo.
+// Arquivos em src/assets/clientes/. Formato de cada item:
+// { id, type: 'photo' | 'video', src, poster?, duration?: '0:42', business, person?, service }
+export const clientMedia = [];
+
+// ATUALIZAR À MÃO: nota, total e avaliações não se atualizam sozinhos.
+// Copie do perfil no Google. O bloco só aparece com 3 avaliações ou mais.
+// Formato de cada avaliação: { id, author, rating: 1-5, text, date: 'YYYY-MM' }
+export const googleReviews = {
+  rating: 0,
+  total: 0,
+  profileUrl: 'https://share.google/y5GVilCadsr4iO1fs',
+  writeReviewUrl: 'https://g.page/r/CdRYSnNP5nGoEBM/review',
+  items: [],
+};
+
 export const socials = {
   whatsapp: 'https://wa.me/5567998746300',
   linkedin: 'https://www.linkedin.com/in/luccas-madia-b0229739b',
