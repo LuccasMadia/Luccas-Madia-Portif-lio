@@ -162,3 +162,23 @@
 .welcome-intro--leaving .welcome-intro__skip {
   pointer-events: none;
 }
+
+/* celular: o espaçamento largo das letras levava "à Madia Consultoria" até a borda da tela;
+   aperta o espaçamento e o tamanho e garante uma margem dos dois lados */
+@media (max-width: 600px) {
+  .welcome-intro {
+    padding-inline: 1.5rem;
+  }
+  .welcome-intro__brand {
+    gap: 12px;
+    max-width: 100%;
+  }
+  .welcome-intro__logo {
+    height: 22px;
+  }
+  .welcome-intro__name {
+    font-size: 0.85rem;
+    letter-spacing: 0.18em;
+    white-space: nowrap;
+  }
+}
