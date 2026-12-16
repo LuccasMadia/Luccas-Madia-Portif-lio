@@ -1,3 +1,4 @@
+import { FiChevronLeft, FiChevronRight } from 'react-icons/fi';
 import { useCallback, useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import './ProjectCarousel.css';
@@ -48,7 +49,7 @@ export function ProjectCarousel({ images, alt = '', interval = 5000 }) {
             aria-label="Imagem anterior"
             onClick={() => goTo(index - 1)}
           >
-            ‹
+            <FiChevronLeft aria-hidden="true" />
           </button>
           <button
             type="button"
@@ -56,7 +57,7 @@ export function ProjectCarousel({ images, alt = '', interval = 5000 }) {
             aria-label="Próxima imagem"
             onClick={() => goTo(index + 1)}
           >
-            ›
+            <FiChevronRight aria-hidden="true" />
           </button>
           <div className="project-carousel__dots">
             {images.map((_, i) => (

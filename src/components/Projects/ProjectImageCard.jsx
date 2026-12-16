@@ -1,3 +1,4 @@
+import { FiChevronLeft, FiChevronRight } from 'react-icons/fi';
 import { useRef, useState } from 'react';
 import { FaPlay } from 'react-icons/fa';
 import './ProjectImageCard.css';
@@ -179,7 +180,7 @@ export function ProjectImageCard({ video, poster, images = [], alt, gradientInde
             aria-label="Imagem anterior"
             onClick={(event) => goToImage(event, imageIndex - 1)}
           >
-            ‹
+            <FiChevronLeft aria-hidden="true" />
           </button>
           <button
             type="button"
@@ -187,7 +188,7 @@ export function ProjectImageCard({ video, poster, images = [], alt, gradientInde
             aria-label="Próxima imagem"
             onClick={(event) => goToImage(event, imageIndex + 1)}
           >
-            ›
+            <FiChevronRight aria-hidden="true" />
           </button>
         </>
       )}

@@ -1,15 +1,289 @@
+/* /projetos: a parede com uma placa por projeto */
 .projects-page {
-  padding-top: 7rem;
+  max-width: calc(var(--max-width) + 2 * var(--gutter));
+  margin: 0 auto;
+  padding: clamp(7rem, 12vw, 9rem) var(--gutter) var(--section);
 }
 
 .projects-page__back {
-  display: inline-block;
-  margin-bottom: 1.5rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 44px;
   color: var(--text-muted);
-  font-size: 0.85rem;
-  transition: color 0.2s ease;
+  font-size: 0.95rem;
+  font-weight: 550;
+  transition: color 0.2s var(--ease-out);
 }
 
 .projects-page__back:hover {
   color: var(--accent);
+}
+
+.projects-page__back svg {
+  transition: transform 0.25s var(--ease-out);
+}
+
+.projects-page__back:hover svg {
+  transform: translateX(-3px);
+}
+
+.projects-page__title {
+  margin: 1rem 0 0;
+  text-wrap: balance;
+}
+
+/* ---------- filtro: abas de texto, o verde-água marca onde o visitante está ---------- */
+.projects-page__filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 2rem;
+  margin-bottom: clamp(2.5rem, 5vw, 3.5rem);
+  border-bottom: 1px solid var(--border);
+}
+
+.projects-page__tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 48px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 550;
+  cursor: pointer;
+  transition: color 0.2s var(--ease-out);
+}
+
+.projects-page__tab::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.35s var(--ease-out);
+}
+
+.projects-page__tab:hover {
+  color: var(--text);
+}
+
+.projects-page__tab[aria-pressed='true'] {
+  color: var(--text);
+}
+
+.projects-page__tab[aria-pressed='true']::after {
+  transform: scaleX(1);
+}
+
+.projects-page__tab:focus-visible {
+  outline-offset: 4px;
+}
+
+.projects-page__count {
+  font-family: var(--font-heading);
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted);
+}
+
+/* ---------- lista de placas ---------- */
+.projects-page__list {
+  display: grid;
+  gap: clamp(2.5rem, 5vw, 4rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.project-plaque {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(2rem, 4vw, 3.5rem);
+  padding: clamp(1.25rem, 2.5vw, 2rem);
+}
+
+/* placas alternam o lado da tela para a parede ter ritmo */
+.projects-page__list > li:nth-child(even) .project-plaque__screen {
+  order: 2;
+}
+
+.project-plaque__screen {
+  position: relative;
+  z-index: 3; /* acima do reflexo, para os controles do vídeo e as setas receberem o clique */
+  min-width: 0;
+}
+
+.project-plaque .project-image-card {
+  margin: 0;
+  border-color: rgba(234, 255, 251, 0.1);
+}
+
+.project-plaque .project-image-card__image {
+  aspect-ratio: 16 / 10;
+}
+
+.project-plaque__info {
+  position: relative;
+  z-index: 3;
+  min-width: 0;
+  padding-block: 0.5rem;
+  padding-right: clamp(0rem, 2vw, 1.5rem);
+}
+
+.projects-page__list > li:nth-child(even) .project-plaque__info {
+  padding-right: 0;
+  padding-left: clamp(0rem, 2vw, 1.5rem);
+}
+
+.project-plaque__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 1.25rem;
+  margin: 0 0 1rem;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  font-weight: 550;
+}
+
+.project-plaque__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.project-plaque__status::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 1.5px solid currentColor;
+}
+
+.project-plaque__status.is-live {
+  color: var(--accent);
+}
+
+.project-plaque__status.is-live::before {
+  background: currentColor;
+}
+
+.project-plaque__title {
+  margin: 0;
+  font-size: clamp(1.75rem, 3.2vw, 2.6rem);
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.project-plaque__description {
+  margin: 1rem 0 0;
+  max-width: 48ch;
+  color: var(--text-muted);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+.project-plaque__stack {
+  margin: 1.25rem 0 0;
+  color: var(--text);
+  font-size: 0.95rem;
+}
+
+.project-plaque__stack span {
+  color: var(--text-muted);
+}
+
+.project-plaque__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+}
+
+.project-plaque__actions .project-card__code-link {
+  width: 48px;
+  height: 48px;
+}
+
+/* ---------- fechamento: leva ao formulário da home ---------- */
+.projects-page__next {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
+  margin-top: clamp(4rem, 8vw, 6rem);
+  padding-top: 2rem;
+  border-top: 1px solid var(--border);
+}
+
+.projects-page__next span {
+  font-family: var(--font-heading);
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.projects-page__next strong {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.projects-page__next strong svg {
+  transition: transform 0.3s var(--ease-out);
+}
+
+.projects-page__next:hover strong svg {
+  transform: translateX(4px);
+}
+
+@media (max-width: 900px) {
+  .project-plaque {
+    grid-template-columns: 1fr;
+    border-radius: 18px;
+  }
+  .projects-page__list > li:nth-child(even) .project-plaque__screen {
+    order: 0;
+  }
+  .project-plaque__info,
+  .projects-page__list > li:nth-child(even) .project-plaque__info {
+    padding: 0 0.25rem 0.5rem;
+  }
+}
+
+/* no celular as abas ficam numa fileira que desliza, sem quebrar em duas linhas */
+@media (max-width: 600px) {
+  .projects-page__filter {
+    flex-wrap: nowrap;
+    gap: 1.5rem;
+    margin-inline: calc(var(--gutter) * -1);
+    padding-inline: var(--gutter);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .projects-page__filter::-webkit-scrollbar {
+    display: none;
+  }
+  .projects-page__tab {
+    flex-shrink: 0;
+  }
 }
