@@ -12,6 +12,9 @@ import './HeroPlaque.css';
 
 gsap.registerPlugin(ScrollTrigger);
 
+// Que parte da rolagem da hero parada as placas levam para se abrir.
+const HERO_OPENS_IN = 0.55;
+
 // Primeira dobra: a placa de acrílico preto (que funciona: o círculo NFC chama no WhatsApp)
 // e, sobreposta, a placa incolor com o diretório de serviços.
 export function HeroPlaque({ about, services, reviews, whatsapp, ready = true }) {
@@ -19,26 +22,44 @@ export function HeroPlaque({ about, services, reviews, whatsapp, ready = true })
   const sectionRef = useRef(null);
 
   // ao rolar, as placas se abrem como portas: a preta vai pra esquerda e a incolor pra direita.
-  // Segue a rolagem (voltando, elas fecham); quem reduz animações vê tudo parado.
+  // No computador a hero fica parada (pin) enquanto isso: a página não parece descer, é a placa de serviços
+  // que sobe por cima da parede. No celular a hero é mais alta que a tela, então só as placas se abrem.
+  // Segue a rolagem (voltando, tudo fecha); quem reduz animações vê tudo parado.
   useLayoutEffect(() => {
     const section = sectionRef.current;
     const mm = gsap.matchMedia();
-    mm.add('(prefers-reduced-motion: no-preference)', () => {
-      gsap.fromTo(
-        section,
-        { '--hero-open': 0 },
-        {
-          '--hero-open': 1,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: section,
-            start: 'top top', // abrem durante toda a saída da hero, junto com a rolagem
-            end: 'bottom top',
-            scrub: 0.6,
-          },
-        },
-      );
-    });
+    mm.add(
+      {
+        still: '(prefers-reduced-motion: no-preference) and (min-width: 901px)',
+        moving: '(prefers-reduced-motion: no-preference) and (max-width: 900px)',
+      },
+      (context) => {
+        const open = { '--hero-open': 1, ease: 'none' };
+        if (context.conditions.still) {
+          // parada por uma tela inteira, sem empurrar o resto: a seção de serviços passa por cima dela.
+          // As placas abrem na primeira parte; no resto a hero só espera, parada, a placa de serviços subir.
+          gsap
+            .timeline({
+              scrollTrigger: {
+                trigger: section,
+                start: 'top top',
+                end: () => `+=${section.offsetHeight}`,
+                pin: true,
+                pinSpacing: false,
+                scrub: 0.6,
+                invalidateOnRefresh: true,
+              },
+            })
+            .fromTo(section, { '--hero-open': 0 }, { ...open, duration: HERO_OPENS_IN })
+            .to({}, { duration: 1 - HERO_OPENS_IN });
+        } else {
+          gsap.fromTo(section, { '--hero-open': 0 }, {
+            ...open,
+            scrollTrigger: { trigger: section, start: 'top top', end: 'bottom top', scrub: 0.6 },
+          });
+        }
+      },
+    );
     return () => mm.revert();
   }, []);
 

@@ -1,6 +1,8 @@
 .directory {
+  /* transparente e acima da hero: no computador ela fica parada e esta seção sobe por cima da parede */
+  position: relative;
+  z-index: 1;
   padding: var(--section) var(--gutter);
-  background: linear-gradient(180deg, #1c1c1c 0%, var(--bg) 30%);
 }
 
 .directory__inner {

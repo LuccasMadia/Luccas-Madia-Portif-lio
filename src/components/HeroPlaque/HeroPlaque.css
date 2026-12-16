@@ -225,6 +225,18 @@
 
 /* ---------- rolagem: as placas se abrem, cada uma pra um lado (--hero-open vai de 0 a 1 com o GSAP) ---------- */
 /* translate é separado do transform da entrada, então um não atrapalha o outro */
+/* a parede apaga a luz enquanto abre e termina no fundo liso da página: quando a hero solta, nada pula */
+.hero-plaque::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--bg);
+  opacity: var(--hero-open, 0);
+  pointer-events: none;
+}
+.hero-plaque__wall {
+  z-index: 1;
+}
 .hero-plaque__main {
   translate: calc(var(--hero-open, 0) * -60vw) 0;
 }

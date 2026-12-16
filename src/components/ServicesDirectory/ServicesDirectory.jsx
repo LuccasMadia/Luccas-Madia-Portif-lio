@@ -38,9 +38,12 @@ export function ServicesDirectory({ services, whatsapp }) {
       // O fim da subida é o que solta o texto; voltando acima dele, o texto some de novo.
       const rise = gsap.timeline({
         scrollTrigger: {
-          trigger: board,
-          start: 'top bottom',
-          end: `top ${BOARD_SETTLES_AT}`,
+          // medido pela seção (que não se move) mais a distância da placa dentro dela: medir a própria placa
+          // pegaria ela ainda deslocada pela animação e o texto chegaria atrasado
+          trigger: section,
+          start: () => `top+=${board.offsetTop} bottom`,
+          end: () => `top+=${board.offsetTop} ${BOARD_SETTLES_AT}`,
+          invalidateOnRefresh: true,
           scrub: 0.4,
           onLeave: () => reveal.play(),
           onEnterBack: () => reveal.reverse(),
