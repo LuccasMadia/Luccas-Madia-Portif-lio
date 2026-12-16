@@ -4,11 +4,28 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(ScrollTrigger);
 
-// Quantas paradas do trilho estão acesas para um avanço de 0 a 1.
-// A primeira já nasce acesa: é a que o visitante faz.
-export function litStops(progress, total) {
-  if (total < 2) return total;
-  return Math.min(total, 1 + Math.floor(progress * (total - 1) + 1e-6));
+// Quanto se rola (em telas) com o trilho parado no computador para ele encher de ponta a ponta.
+const RAIL_PIN_SCREENS = 1.2;
+
+// Quantas paradas estão acesas: as que a ponta do verde já alcançou (a posição do centro de cada pino,
+// no mesmo eixo da ponta). A primeira já nasce acesa: é a que o visitante faz.
+export function litStops(reach, pinCenters) {
+  const reached = pinCenters.filter((center) => center <= reach + 0.5).length;
+  return Math.min(pinCenters.length, Math.max(1, reached));
+}
+
+// O trilho pode estar deitado (computador) ou em pé (celular): mede a ponta do verde e os pinos no eixo dele.
+function railGeometry(rail) {
+  const stops = Array.from(rail.children);
+  const vertical = stops.length > 1 && stops[1].offsetTop > stops[0].offsetTop;
+  const pinCenter = (stop) => {
+    const pin = stop.querySelector('.process__pin') || stop;
+    return vertical ? stop.offsetTop + pin.offsetTop + pin.offsetHeight / 2 : stop.offsetLeft + pin.offsetLeft + pin.offsetWidth / 2;
+  };
+  const fill = getComputedStyle(rail, '::after');
+  const start = parseFloat(vertical ? fill.top : fill.left) || 0;
+  const end = (vertical ? rail.offsetHeight : rail.offsetWidth) - (parseFloat(vertical ? fill.bottom : fill.right) || 0);
+  return { stops, start, length: Math.max(0, end - start), centers: stops.map(pinCenter) };
 }
 
 // Monta as placas conforme a rolagem:
@@ -50,34 +67,64 @@ export function useScrollAssembly() {
           );
         }
       });
-
-      const rails = gsap.utils.toArray('[data-rail]');
-      rails.forEach((rail) => {
-        const stops = Array.from(rail.children);
-        const light = (progress) => {
-          const lit = litStops(progress, stops.length);
-          stops.forEach((stop, i) => stop.classList.toggle('is-lit', i < lit));
-        };
-        light(0);
-        gsap.fromTo(
-          rail,
-          { '--rail-progress': 0 },
-          {
-            '--rail-progress': 1,
-            ease: 'none',
-            scrollTrigger: {
-              trigger: rail,
-              start: 'top 80%',
-              end: 'bottom 45%',
-              scrub: 0.6,
-              onUpdate: (self) => light(self.progress),
-            },
-          },
-        );
-      });
-
-      return () => rails.forEach((rail) => Array.from(rail.children).forEach((stop) => stop.classList.remove('is-lit')));
     });
+
+    // o trilho do processo: o verde enche conforme a rolagem e cada parada acende quando ele chega no pino.
+    // No computador a seção fica parada no meio da tela enquanto o trilho enche; no celular (trilho em pé)
+    // ele enche com a página andando.
+    mm.add(
+      {
+        wide: '(prefers-reduced-motion: no-preference) and (min-width: 901px)',
+        narrow: '(prefers-reduced-motion: no-preference) and (max-width: 900px)',
+      },
+      (context) => {
+        const { wide } = context.conditions;
+        const rails = gsap.utils.toArray('[data-rail]');
+        rails.forEach((rail) => {
+          let geometry = railGeometry(rail);
+          const light = (progress) => {
+            const lit = litStops(geometry.start + progress * geometry.length, geometry.centers);
+            geometry.stops.forEach((stop, i) => stop.classList.toggle('is-lit', i < lit));
+          };
+          rail.classList.add('is-filling'); // com o trilho animado, nome e texto de cada parada só aparecem acesos
+          light(0);
+          const section = rail.closest('section') || rail;
+          gsap.fromTo(
+            rail,
+            { '--rail-progress': 0 },
+            {
+              '--rail-progress': 1,
+              ease: 'none',
+              scrollTrigger: wide
+                ? {
+                    trigger: section,
+                    start: 'center center',
+                    end: () => `+=${window.innerHeight * RAIL_PIN_SCREENS}`,
+                    pin: true,
+                    scrub: 0.6,
+                    refreshPriority: 1, // o espaço do pin empurra o que vem abaixo: mede este antes dos outros
+                    invalidateOnRefresh: true,
+                    onRefresh: () => (geometry = railGeometry(rail)),
+                    onUpdate: (self) => light(self.progress),
+                  }
+                : {
+                    trigger: rail,
+                    start: 'top 80%',
+                    end: 'bottom 45%',
+                    scrub: 0.6,
+                    onRefresh: () => (geometry = railGeometry(rail)),
+                    onUpdate: (self) => light(self.progress),
+                  },
+            },
+          );
+        });
+        return () =>
+          rails.forEach((rail) => {
+            rail.classList.remove('is-filling');
+            Array.from(rail.children).forEach((stop) => stop.classList.remove('is-lit'));
+          });
+      },
+    );
 
     // a abertura e as fontes mudam a altura da página: recalcula os pontos de disparo
     const refresh = () => ScrollTrigger.refresh();

@@ -62,17 +62,22 @@ describe('useScrollAssembly', () => {
 });
 
 describe('litStops', () => {
-  it('lights only the first stop before the rail starts filling', () => {
-    expect(litStops(0, 5)).toBe(1);
+  // centros dos pinos ao longo do trilho, como no computador: cada parada começa uma coluna
+  const centers = [10, 310, 610, 910, 1210];
+
+  it('lights only the first stop before the fill reaches the second pin', () => {
+    expect(litStops(9, centers)).toBe(1);
+    expect(litStops(300, centers)).toBe(1);
   });
 
-  it('lights a stop as the fill reaches it', () => {
-    expect(litStops(0.24, 5)).toBe(1);
-    expect(litStops(0.25, 5)).toBe(2);
-    expect(litStops(0.5, 5)).toBe(3);
+  it('lights a stop when the tip of the fill reaches its pin', () => {
+    expect(litStops(310, centers)).toBe(2);
+    expect(litStops(909, centers)).toBe(3);
+    expect(litStops(910, centers)).toBe(4);
   });
 
-  it('lights every stop at the end of the rail', () => {
-    expect(litStops(1, 5)).toBe(5);
+  it('lights every stop once the fill passes the last pin', () => {
+    expect(litStops(1210, centers)).toBe(5);
+    expect(litStops(1500, centers)).toBe(5);
   });
 });
