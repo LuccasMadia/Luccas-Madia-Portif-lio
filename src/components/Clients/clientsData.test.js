@@ -5,6 +5,8 @@ import {
   hasClientsContent,
   formatRating,
   formatMonthYear,
+  featuredReviews,
+  MAX_FEATURED_REVIEWS,
 } from './clientsData';
 
 const review = (id) => ({ id, author: 'A', rating: 5, text: 't', date: '2026-11' });
@@ -38,5 +40,20 @@ describe('clientsData', () => {
   it('formats YYYY-MM as month and year in Portuguese regardless of timezone', () => {
     expect(formatMonthYear('2026-11')).toBe('novembro de 2026');
     expect(formatMonthYear('2026-01')).toBe('janeiro de 2026');
+  });
+});
+
+describe('featuredReviews', () => {
+  it('keeps only the most recent reviews, newest first', () => {
+    const items = [
+      { id: 'a', date: '2026-08' },
+      { id: 'b', date: '2026-11' },
+      { id: 'c', date: '2026-09' },
+      { id: 'd', date: '2026-12' },
+    ];
+    const featured = featuredReviews({ items });
+    expect(featured).toHaveLength(MAX_FEATURED_REVIEWS);
+    expect(featured.map((r) => r.id)).toEqual(['d', 'b', 'c']);
+    expect(items.map((r) => r.id)).toEqual(['a', 'b', 'c', 'd']); // não mexe na lista original
   });
 });

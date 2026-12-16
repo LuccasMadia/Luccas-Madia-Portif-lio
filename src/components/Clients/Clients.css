@@ -115,123 +115,125 @@
   font-size: 0.85rem;
 }
 
-/* ---------- avaliações do Google ---------- */
+/* ---------- avaliações do Google: só tipografia, sem cartão e sem movimento ---------- */
 .google-reviews {
-  margin-top: 72px;
+  margin-top: clamp(4rem, 8vw, 6rem);
 }
 
-.google-reviews__summary {
+.google-reviews__head {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
+  align-items: baseline;
   justify-content: space-between;
-  gap: 20px;
-  margin-bottom: 24px;
-  padding: 24px 28px;
-  border-radius: 20px;
-  background: linear-gradient(160deg, #0d0f0f 0%, var(--acrylic-black) 55%, #000 100%);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), inset 0 0 0 1px rgba(255, 255, 255, 0.06), 0 14px 18px -8px rgba(0, 0, 0, 0.75);
+  gap: 0.75rem 2rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--border);
 }
 
 .google-reviews__score {
   display: flex;
-  align-items: center;
-  gap: 18px;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.9rem;
+  margin: 0;
 }
 
-.google-reviews__logo {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  background: #fff;
-  color: #4285f4;
-  font-weight: 700;
-  font-size: 1.1rem;
+/* o G do Google nas cores dele: identifica de onde vêm as avaliações */
+.google-reviews__google {
+  align-self: center;
+  width: 1.3rem;
+  height: 1.3rem;
+  flex-shrink: 0;
 }
 
 .google-reviews__rating {
   font-family: var(--font-heading);
-  font-size: 3rem;
+  font-size: 1.3rem; /* title-sm: a nota é uma linha quieta, não um número de destaque */
   font-weight: 600;
   line-height: 1;
+  letter-spacing: -0.02em;
   font-variant-numeric: tabular-nums;
 }
 
 .google-reviews__stars {
-  color: #fbbf24;
-  letter-spacing: 2px;
+  align-self: center;
+  font-size: 0.95rem;
 }
 
-.google-reviews__total,
-.google-reviews__date {
+.google-reviews__total {
   color: var(--text-muted);
-  font-size: 0.9rem;
+  font-size: 0.95rem;
 }
 
-.google-reviews__actions {
+.google-reviews__links {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 0.25rem 1.75rem;
 }
 
-/* faixa girando: cartões de largura fixa, todos da altura do mais alto */
-.google-reviews__loop .logoloop__list,
-.google-reviews__loop .logoloop__item {
-  align-items: stretch;
+.google-reviews__links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 44px;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  font-weight: 550;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 0.3em;
+  transition: color 0.2s var(--ease-out), text-decoration-color 0.2s var(--ease-out);
 }
 
-.google-reviews__card {
+.google-reviews__links a:hover {
+  color: var(--accent);
+  text-decoration-color: currentColor;
+}
+
+.google-reviews__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 2.5rem clamp(2rem, 5vw, 4.5rem);
+  margin: 0;
+  padding: clamp(2rem, 4vw, 2.75rem) 0 0;
+  list-style: none;
+}
+
+.google-reviews__item {
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  width: 320px;
-  padding: 22px;
-  border-radius: 18px;
-  background: linear-gradient(160deg, rgba(234, 255, 251, 0.07), rgba(234, 255, 251, 0.025));
-  box-shadow: inset 0 0 0 1px var(--acrylic-edge);
+  gap: 1.1rem;
 }
 
-.google-reviews__text {
+.google-reviews__quote {
   margin: 0;
-  line-height: 1.6;
+}
+
+.google-reviews__quote p {
+  margin: 0;
+  max-width: 38ch;
+  font-size: clamp(1.1rem, 1.6vw, 1.3rem);
+  line-height: 1.55;
+  color: var(--text);
+  text-wrap: pretty;
   overflow-wrap: anywhere;
 }
 
-.google-reviews__author {
+.google-reviews__cite {
   display: flex;
-  align-items: center;
-  gap: 12px;
+  flex-wrap: wrap;
+  gap: 0.2rem 0.6rem;
+  margin: 0;
   margin-top: auto;
+  font-size: 0.95rem;
 }
 
-.google-reviews__author strong {
-  display: block;
+.google-reviews__cite strong {
   font-weight: 600;
 }
 
-.google-reviews__avatar {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  background: #2f3433;
-  color: var(--text);
-  font-weight: 600;
-}
-
-@media (max-width: 480px) {
-  .google-reviews__card {
-    width: 270px;
-  }
-  .google-reviews__summary {
-    padding: 20px;
-  }
+.google-reviews__cite span {
+  color: var(--text-muted);
 }
 
 /* no celular as fotos viram uma fileira que desliza, em vez de quatro telas de altura */

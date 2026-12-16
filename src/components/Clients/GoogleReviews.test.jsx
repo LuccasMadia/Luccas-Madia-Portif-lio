@@ -31,15 +31,15 @@ describe('GoogleReviews', () => {
     expect(profile).toHaveAttribute('target', '_blank');
   });
 
-  it('scrolls every review with author and month in a looping strip', () => {
+  it('shows the most recent reviews as quotes with author and month, without repeating them', () => {
     render(<GoogleReviews reviews={reviews} />);
-    const strip = screen.getByRole('region', { name: 'Avaliações de clientes no Google' });
-    // a faixa repete a lista para girar sem emenda; só a primeira cópia é lida por leitores de tela
-    const [firstCopy] = within(strip).getAllByRole('list');
+    const list = screen.getByRole('list', { name: 'Avaliações de clientes no Google' });
+    const items = within(list).getAllByRole('listitem');
+    expect(items).toHaveLength(3);
     ['Mariana S.', 'Adriana C.', 'Rafael T.'].forEach((author) => {
-      expect(within(firstCopy).getByText(author)).toBeInTheDocument();
+      expect(within(list).getAllByText(author)).toHaveLength(1);
     });
-    expect(within(firstCopy).getByText('novembro de 2026')).toBeInTheDocument();
-    expect(within(firstCopy).getByText('“Ótimo atendimento.”')).toBeInTheDocument();
+    expect(within(items[0]).getByText('novembro de 2026')).toBeInTheDocument();
+    expect(within(items[0]).getByText('“Ótimo atendimento.”')).toBeInTheDocument();
   });
 });

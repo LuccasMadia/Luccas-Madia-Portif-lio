@@ -5,6 +5,12 @@ export const MIN_REVIEWS = 2;
 
 export const shouldShowReviews = (reviews) => reviews.items.length >= MIN_REVIEWS;
 
+// quantas avaliações aparecem na seção: as mais recentes; o resto fica no perfil do Google
+export const MAX_FEATURED_REVIEWS = 3;
+
+export const featuredReviews = (reviews) =>
+  [...reviews.items].sort((x, y) => y.date.localeCompare(x.date)).slice(0, MAX_FEATURED_REVIEWS);
+
 export const shouldShowMedia = (media) => media.length > 0;
 
 export const hasClientsContent = (media, reviews) =>
