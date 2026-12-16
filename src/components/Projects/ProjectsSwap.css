@@ -18,6 +18,10 @@
   max-width: 46ch;
 }
 
+.projects-swap__summary-toggle {
+  display: none;
+}
+
 .projects-swap__hint {
   color: var(--text-muted);
   font-size: 0.75rem;
@@ -50,6 +54,31 @@
 
   .projects-swap__info {
     min-height: 0;
+  }
+
+  /* resumo escondido: um botão abre e fecha */
+  .projects-swap__summary-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 44px;
+    margin: 0 0 0.75rem;
+    padding: 0;
+    background: none;
+    border: 0;
+    color: var(--accent);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .projects-swap__summary-toggle svg {
+    transition: transform 0.3s var(--ease-out);
+  }
+  .projects-swap__summary-toggle[aria-expanded='true'] svg {
+    transform: rotate(180deg);
+  }
+  .projects-swap__description:not(.projects-swap__description--open) {
+    display: none;
   }
 }
 

@@ -13,7 +13,10 @@ describe('Contact', () => {
     render(<Contact socials={socials} />);
 
     expect(screen.getByRole('heading', { level: 2, name: 'Vamos conversar sobre o seu negócio' })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Chamar no WhatsApp' })).toHaveAttribute('href', socials.whatsapp);
+    // um ao lado do texto (computador) e outro no final (celular); o CSS mostra só um por vez
+    const taps = screen.getAllByRole('link', { name: 'Chamar no WhatsApp' });
+    expect(taps).toHaveLength(2);
+    taps.forEach((tap) => expect(tap).toHaveAttribute('href', socials.whatsapp));
   });
 
   it('renders a link for each social channel with the correct href', () => {

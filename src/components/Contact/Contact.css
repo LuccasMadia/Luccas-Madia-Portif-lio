@@ -35,6 +35,10 @@
   font-weight: 600;
 }
 
+.contact__tap--end {
+  display: none;
+}
+
 .contact__tap-ring {
   display: grid;
   place-items: center;
@@ -222,10 +226,26 @@
     grid-template-columns: 1fr;
     border-radius: 18px;
   }
-  .contact__tap {
-    margin-top: 1.75rem;
+  /* no celular o WhatsApp vai pro final, depois do formulário */
+  .contact__tap--side {
+    display: none;
+  }
+  .contact__tap--end {
+    display: inline-flex;
+    justify-self: start;
+    margin-top: 0;
   }
   .contact-form__submit {
     justify-self: stretch;
+  }
+}
+
+/* celular estreito: menos margem dentro da placa para o formulário ganhar largura */
+@media (max-width: 480px) {
+  .contact {
+    padding-inline: 0.75rem;
+  }
+  .contact__plaque {
+    padding: 2.25rem 1.25rem 1.75rem;
   }
 }

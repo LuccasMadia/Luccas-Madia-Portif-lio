@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { FaGithub } from 'react-icons/fa';
+import { FiChevronDown } from 'react-icons/fi';
 import { AnimatePresence, motion } from 'framer-motion';
 import CardSwap from '../CardSwap/CardSwap';
 import { CaseStudyModal } from './CaseStudyModal';
@@ -12,6 +12,8 @@ const hasGallery = (project) => Boolean(project.images?.length || project.caseSt
 export function ProjectsSwap({ projects }) {
   const [front, setFront] = useState(0);
   const [caseStudyProject, setCaseStudyProject] = useState(null);
+  // no celular o resumo fica escondido atrás de um botão (no computador aparece sempre)
+  const [showSummary, setShowSummary] = useState(false);
   const project = projects[front];
   const touch = typeof window.matchMedia === 'function' && window.matchMedia('(hover: none)').matches;
   const items = projects.map((p) => ({ title: p.title, image: coverOf(p), alt: `Tela do projeto ${p.title}` }));
@@ -34,7 +36,22 @@ export function ProjectsSwap({ projects }) {
           >
             <span className="project-card__number">{`${front + 1} de ${projects.length}`}</span>
             <h3 className="project-card__title">{project.title}</h3>
-            <p className="projects-swap__description">{project.description}</p>
+            <button
+              type="button"
+              className="projects-swap__summary-toggle"
+              aria-expanded={showSummary}
+              aria-controls={`resumo-${project.id}`}
+              onClick={() => setShowSummary((open) => !open)}
+            >
+              {showSummary ? 'Ocultar resumo' : 'Ver resumo'}
+              <FiChevronDown aria-hidden="true" />
+            </button>
+            <p
+              id={`resumo-${project.id}`}
+              className={`projects-swap__description${showSummary ? ' projects-swap__description--open' : ''}`}
+            >
+              {project.description}
+            </p>
             {project.category && <p className="projects-swap__category">{project.category}</p>}
             <div className="project-card__actions">
               {hasGallery(project) && (
@@ -46,21 +63,6 @@ export function ProjectsSwap({ projects }) {
                 <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="btn btn--outline">
                   Visitar site
                 </a>
-              )}
-              {project.codeUrl ? (
-                <a
-                  href={project.codeUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Ver código no GitHub"
-                  className="project-card__code-link"
-                >
-                  <FaGithub aria-hidden="true" />
-                </a>
-              ) : (
-                <span aria-label="Código em breve" className="project-card__code-link project-card__code-link--pending">
-                  <FaGithub aria-hidden="true" />
-                </span>
               )}
             </div>
           </motion.div>
@@ -78,7 +80,10 @@ export function ProjectsSwap({ projects }) {
             verticalDistance={55}
             delay={5000}
             skewAmount={4}
-            onChange={setFront}
+            onChange={(index) => {
+              setFront(index);
+              setShowSummary(false);
+            }}
             onCardClick={(index, isFront) => {
               if (isFront) openProject(projects[index]);
             }}

@@ -2,7 +2,8 @@ import { useEffect, useState } from 'react';
 import { FaWhatsapp } from 'react-icons/fa';
 import './WhatsAppButton.css';
 
-// placas que já têm o toque do WhatsApp: enquanto aparecem, o botão flutuante sai da frente
+// placas que já têm o toque do WhatsApp: enquanto qualquer parte delas está na tela, o botão flutuante
+// sai da frente (no celular a placa de contato é mais alta que a tela e o botão cobria o formulário)
 const PLAQUES_WITH_TAP = ['sobre', 'contato'];
 
 export function WhatsAppButton({ href }) {
@@ -17,7 +18,7 @@ export function WhatsAppButton({ href }) {
         else visible.delete(entry.target);
       });
       setHidden(visible.size > 0);
-    }, { threshold: 0.25 });
+    }, { threshold: 0 });
     PLAQUES_WITH_TAP.map((id) => document.getElementById(id)).filter(Boolean).forEach((el) => observer.observe(el));
     return () => observer.disconnect();
   }, []);
