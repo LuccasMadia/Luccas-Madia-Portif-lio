@@ -13,7 +13,7 @@ export function ProcessRail() {
   return (
     <section id="processo" className="process" aria-labelledby="processo-titulo" data-stack-join>
       <div className="process__inner">
-        <h2 id="processo-titulo" className="section-title process__title" data-reveal>
+        <h2 id="processo-titulo" className="section-title process__title">
           Como funciona depois que você chama
         </h2>
         <ol className="process__rail" aria-label="Etapas do trabalho" data-rail>

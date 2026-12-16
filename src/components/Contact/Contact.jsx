@@ -1,6 +1,4 @@
-import { FaLinkedin, FaGithub, FaInstagram } from 'react-icons/fa';
-import { Standoffs } from '../Acrylic/Acrylic';
-import { NfcMark } from '../Acrylic/NfcMark';
+import { FaLinkedin, FaGithub, FaInstagram, FaWhatsapp } from 'react-icons/fa';
 import './Contact.css';
 
 const CHANNELS = [
@@ -14,7 +12,6 @@ export function Contact({ socials }) {
   return (
     <section id="contato" className="contact">
       <div className="contact__plaque acrylic acrylic--black" data-assemble>
-        <Standoffs />
         <div className="contact__main">
           <h2 className="section-title contact__title">Vamos conversar sobre o seu negócio</h2>
           <p className="contact__text">
@@ -24,7 +21,7 @@ export function Contact({ socials }) {
 
         <a className="contact__tap" href={socials.whatsapp} target="_blank" rel="noopener noreferrer">
           <span className="contact__tap-ring" aria-hidden="true">
-            <NfcMark className="contact__tap-icon" />
+            <FaWhatsapp className="contact__tap-icon" />
           </span>
           <span>Chamar no WhatsApp</span>
         </a>

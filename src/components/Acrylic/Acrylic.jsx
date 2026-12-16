@@ -1,17 +1,5 @@
 import { useEffect } from 'react';
 
-// Os quatro afastadores de inox que prendem a chapa na parede.
-export function Standoffs() {
-  return (
-    <>
-      <span className="standoff standoff--tl" aria-hidden="true" />
-      <span className="standoff standoff--tr" aria-hidden="true" />
-      <span className="standoff standoff--bl" aria-hidden="true" />
-      <span className="standoff standoff--br" aria-hidden="true" />
-    </>
-  );
-}
-
 const reducedMotion = () =>
   typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 

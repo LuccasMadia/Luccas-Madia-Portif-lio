@@ -1,10 +1,9 @@
 import { useLayoutEffect, useRef } from 'react';
 import { FiArrowUpRight } from 'react-icons/fi';
+import { FaWhatsapp } from 'react-icons/fa';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import logoMark from '../../assets/brand/logo-mark.png';
-import { Standoffs } from '../Acrylic/Acrylic';
-import { NfcMark } from '../Acrylic/NfcMark';
 import { formatRating, shouldShowReviews } from '../Clients/clientsData';
 import { Stars } from '../Stars/Stars';
 import { scrollToSection } from '../../utils/scrollToSection';
@@ -72,7 +71,6 @@ export function HeroPlaque({ about, services, reviews, whatsapp, ready = true })
     <section ref={sectionRef} id="sobre" className={`hero-plaque${ready ? ' hero-plaque--ready' : ''}`}>
       <div className="hero-plaque__wall">
         <article className="hero-plaque__main acrylic acrylic--black">
-          <Standoffs />
           <header className="hero-plaque__brand">
             <img src={logoMark} alt="" className="hero-plaque__logo" />
             <span>{about.company}</span>
@@ -90,7 +88,7 @@ export function HeroPlaque({ about, services, reviews, whatsapp, ready = true })
               aria-label="Chamar a Madia no WhatsApp"
             >
               <span className="hero-plaque__tap-ring" aria-hidden="true">
-                <NfcMark className="hero-plaque__tap-icon" />
+                <FaWhatsapp className="hero-plaque__tap-icon" />
               </span>
               <span className="hero-plaque__tap-text">
                 <strong>Toque para chamar</strong>
@@ -104,7 +102,6 @@ export function HeroPlaque({ about, services, reviews, whatsapp, ready = true })
         </article>
 
         <aside className="hero-plaque__directory acrylic acrylic--clear" aria-label="O que a Madia faz">
-          <Standoffs />
           <p className="hero-plaque__directory-title">O que eu faço</p>
           <ul>
             {services.map((service) => (

@@ -75,7 +75,6 @@ rounded:
 spacing:
   gutter: "clamp(1.25rem, 4vw, 3rem)"
   section: "clamp(5rem, 11vw, 9rem)"
-  standoff-inset: "16px"
   touch: "48px"
   max-width: "1180px"
 components:
@@ -136,10 +135,6 @@ components:
     textColor: "{colors.ice-white}"
     rounded: "{rounded.plaque}"
     padding: "2.4rem 2rem 1.75rem"
-  standoff:
-    backgroundColor: "{colors.steel}"
-    rounded: "{rounded.circle}"
-    size: "18px"
   nav-link:
     textColor: "{colors.sandblast-gray}"
     typography: "{typography.label}"
@@ -155,12 +150,12 @@ components:
 
 O site é um conjunto de placas de acrílico parafusadas numa parede escura, do tipo que um negócio local pendura atrás do balcão. A placa principal, preta e brilhante, apresenta a Madia e funciona de verdade: o círculo NFC verde-água é o link do WhatsApp. Placas incolores menores, foscas, carregam o diretório de serviços. O resto da página (processo, projetos, clientes, avaliações) fica direto na parede, sem cartão.
 
-A densidade é baixa e o tipo é grande: títulos gravados em Familjen Grotesk, texto corrido em Hanken Grotesk, tudo em branco-gelo sobre grafite. A profundidade é física e curta: a espessura da chapa aparece por baixo dela e os afastadores de inox fazem uma sombra pequena. Uma faixa de reflexo atravessa o acrílico acompanhando o ponteiro no computador e a rolagem no celular; é o único movimento contínuo depois da abertura.
+A densidade é baixa e o tipo é grande: títulos gravados em Familjen Grotesk, texto corrido em Hanken Grotesk, tudo em branco-gelo sobre grafite. A profundidade é física e curta: a espessura da chapa aparece por baixo dela e a sombra é curta. Uma faixa de reflexo atravessa o acrílico acompanhando o ponteiro no computador e a rolagem no celular; é o único movimento contínuo depois da abertura.
 
 O verde-água é tinta de ação. Ele aparece onde o visitante pode tocar para chamar ou onde a página mostra o estado atual, e em nenhum outro lugar.
 
 **Key Characteristics:**
-- Parede grafite (#202020) com placas de acrílico preto e incolor presas por quatro afastadores redondos de inox.
+- Parede grafite (#202020) com placas de acrílico preto e incolor, sem ferragem à mostra.
 - Profundidade pela espessura da chapa (deslocamento de 5px por baixo), nunca por sombra longa e difusa.
 - Verde-água (#2dd4bf) só na camada de ação: WhatsApp, NFC, botões principais, estado ativo.
 - Tipografia gravada em escala grande, alinhada à esquerda, com tracking negativo.
@@ -187,7 +182,7 @@ Grafite neutro com tinta branco-gelo levemente esverdeada e um único acento ver
 - **Fio** (hairline): divisórias entre linhas de diretório, contatos, rodapé e cabeçalho.
 - **Branco-Gelo** (ice-white): todo texto principal. Títulos gravados usam esse tom a 92% de opacidade.
 - **Cinza Jateado** (sandblast-gray): texto de apoio, legendas, links de navegação em repouso.
-- **Inox** (steel, steel-rim): afastadores e pinos do trilho do processo; o trilho em si é um gradiente de inox (#d9dddd a #3d4243).
+- **Inox** (steel, steel-rim): pinos do trilho do processo; o trilho em si é um gradiente de inox (#d9dddd a #3d4243).
 
 ### Data
 - **Âmbar do Google** (google-amber): só as estrelas da nota do Google, desenhadas como ícones SVG. É a convenção do dado, não um acento.
@@ -236,19 +231,19 @@ A profundidade é física: placas afastadas da parede por um espaço curto. Cada
 ### Shadow Vocabulary
 - **Chapa preta** (`box-shadow: inset 0 1px 0 rgba(255,255,255,0.12), inset 0 0 0 1px rgba(255,255,255,0.06), 0 14px 18px -8px rgba(0,0,0,0.75)`): placa principal e placa de contato.
 - **Chapa incolor** (`box-shadow: inset 0 0 0 1px rgba(234,255,251,0.24), inset 1px 1px 0 rgba(255,255,255,0.28), 0 14px 18px -10px rgba(0,0,0,0.7)`): placas secundárias.
-- **Afastador** (`box-shadow: inset 0 0 0 1px #c9cfd0, 2px 3px 3px rgba(0,0,0,0.5)`): afastadores e pinos do trilho.
+- **Pino de inox** (`box-shadow: inset 0 0 0 1px #c9cfd0, 2px 3px 3px rgba(0,0,0,0.5)`): pinos do trilho.
 - **Flutuante** (`box-shadow: 0 14px 24px -10px rgba(0,0,0,0.8), 0 4px 8px rgba(0,0,0,0.4)`): só o botão de WhatsApp fixo, que flutua sobre a página e não está preso na parede.
 
 ### Named Rules
 **The Edge Thickness Rule.** Uma placa mostra que está afastada da parede pela espessura da chapa (5px por baixo) e por uma sombra curta. Se a profundidade precisa de mais de 18px de desfoque, não é acrílico.
 
-**The Honest Standoff Rule.** Afastadores são discos planos de inox (#9aa2a3 com aro #c9cfd0), 18px, a 16px dos cantos, com sombra curta. Sem gradiente radial, sem brilho fingindo volume.
+**Clean Plaque Rule.** As placas não têm afastadores nem parafusos à mostra: a chapa fica na parede só pela espessura e pela sombra. Os únicos discos de inox do site são os pinos do trilho do processo.
 
 **The Sheen Rule.** O reflexo é uma única faixa diagonal (112deg) em `mix-blend-mode: screen`, até 13% de branco, posicionada por `--sheen-x`. Ele se move com o ponteiro e a rolagem, nunca sozinho, e fica parado com `prefers-reduced-motion`.
 
 ## Shapes
 
-Cantos de chapa cortada a laser: 22px nas placas grandes, 18px e 16px nas mesmas placas no celular, 20px em molduras de foto e no resumo de avaliações, 12px em mídia dentro de molduras. Toda ação é pílula (999px) ou círculo: botões, contatos do cabeçalho, botão de perguntar do diretório, círculo NFC, botão flutuante, play de vídeo. Afastadores e pinos são círculos perfeitos. Não há cantos retos em superfície nem cantos assimétricos.
+Cantos de chapa cortada a laser: 22px nas placas grandes, 18px e 16px nas mesmas placas no celular, 20px em molduras de foto e no resumo de avaliações, 12px em mídia dentro de molduras. Toda ação é pílula (999px) ou círculo: botões, contatos do cabeçalho, botão de perguntar do diretório, círculo NFC, botão flutuante, play de vídeo. Os pinos do trilho são círculos perfeitos. Não há cantos retos em superfície nem cantos assimétricos.
 
 ## Components
 
@@ -262,7 +257,7 @@ Pílulas táteis com altura mínima de 48px.
 - **Perguntar (diretório):** pílula delineada que enche de verde-água no hover e no foco; a seta desliza 2px para cima e para a direita.
 
 ### Placa de Acrílico (signature)
-- **Preta:** gradiente 160deg de #0d0f0f ao Acrílico Preto ao #000, sombra de chapa preta, espessura por baixo, reflexo por cima, quatro afastadores. Leva a mensagem principal e o toque NFC (hero e contato).
+- **Preta:** gradiente 160deg de #0d0f0f ao Acrílico Preto ao #000, sombra de chapa preta, espessura por baixo, reflexo por cima. Leva a mensagem principal e o toque NFC (hero e contato).
 - **Incolor:** véu de branco-gelo em gradiente, aresta interna de 1px, espessura clara por baixo. Leva listas (diretório de serviços).
 - **Internal Padding:** generoso e fluido, de 2rem a 5rem conforme a largura.
 
@@ -287,7 +282,7 @@ Um projeto de frente por vez, numa pilha inclinada (skew 4deg) à direita; à es
 ## Do's and Don'ts
 
 ### Do:
-- **Do** prender toda placa de acrílico com os quatro afastadores de inox a 16px dos cantos.
+- **Do** deixar as placas limpas, sem afastadores nem parafusos nos cantos.
 - **Do** mostrar profundidade pela espessura da chapa (pseudo-elemento deslocado 5px) e por sombra curta de até 18px de desfoque.
 - **Do** reservar o verde-água (#2dd4bf) para o que chama, leva a algum lugar ou indica o estado atual; texto sobre ele sempre em #04211c.
 - **Do** manter alvos de toque de pelo menos 48px (44px para links de texto em linha).
@@ -299,7 +294,7 @@ Um projeto de frente por vez, numa pilha inclinada (skew 4deg) à direita; à es
 - **Don't** usar cartão com sombra longa e difusa (desfoque de 30px ou mais) em superfície presa na parede; o botão flutuante é a única peça que flutua.
 - **Don't** pintar de verde-água elementos decorativos: avatares, etiquetas de tecnologia, bordas animadas, fundos de seção.
 - **Don't** gravar texto com `text-shadow` em relevo; a gravação é só cor (branco-gelo a 92%).
-- **Don't** dar gradiente radial ou brilho de volume aos afastadores.
+- **Don't** dar gradiente radial ou brilho de volume aos pinos do trilho.
 - **Don't** usar caracteres de texto (★) no lugar de ícones desenhados.
 - **Don't** criar uma seção de fundo claro; a parede é sempre grafite.
 - **Don't** deixar dois toques de WhatsApp visíveis ao mesmo tempo.

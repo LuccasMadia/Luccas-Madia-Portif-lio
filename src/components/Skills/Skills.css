@@ -1,9 +1,0 @@
-*{
-  scrollbar-width: none;
-}
-
-.skills {
-  max-width: calc(var(--max-width) + 2 * var(--gutter));
-  margin: 0 auto;
-  padding: 2rem 1.5rem 4rem;
-}

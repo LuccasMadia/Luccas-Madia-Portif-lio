@@ -6,7 +6,6 @@ import { ProcessRail } from '../components/ProcessRail/ProcessRail';
 import { Projects } from '../components/Projects/Projects';
 import { Clients } from '../components/Clients/Clients';
 import { hasClientsContent } from '../components/Clients/clientsData';
-import { Skills } from '../components/Skills/Skills';
 import { Contact } from '../components/Contact/Contact';
 import { Footer } from '../components/Footer/Footer';
 import { WhatsAppButton } from '../components/WhatsAppButton/WhatsAppButton';
@@ -35,7 +34,6 @@ export function Home() {
       {showIntro && <WelcomeIntro onLeave={startHero} onDone={finishIntro} />}
       <Header
         name={about.name}
-        whatsapp={socials.whatsapp}
         showClients={hasClientsContent(clientMedia, googleReviews)}
         ready={heroReady}
       />
@@ -51,7 +49,6 @@ export function Home() {
         <ProcessRail />
         <Projects projects={projects} />
         <Clients media={clientMedia} reviews={googleReviews} />
-        <Skills />
         <Contact socials={socials} />
       </main>
       <Footer name={about.name} />

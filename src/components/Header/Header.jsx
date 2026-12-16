@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { FaWhatsapp } from 'react-icons/fa';
 import logoMark from '../../assets/brand/logo-mark.png';
 import { useActiveSection } from '../../hooks/useActiveSection';
 import { scrollToSection } from '../../utils/scrollToSection';
@@ -22,7 +21,7 @@ function navItemsFor(showClients) {
 }
 
 // ready: a abertura saiu; o logo aparece e depois os itens do menu entram um a um
-export function Header({ name, whatsapp, showClients = false, ready = true }) {
+export function Header({ name, showClients = false, ready = true }) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const navItems = navItemsFor(showClients);
   const activeId = useActiveSection(navItems.map((item) => item.id));
@@ -64,12 +63,6 @@ export function Header({ name, whatsapp, showClients = false, ready = true }) {
               </a>
             ))}
           </nav>
-          {whatsapp && (
-            <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="header__whatsapp" style={{ '--i': navItems.length }}>
-              <FaWhatsapp aria-hidden="true" />
-              <span>WhatsApp</span>
-            </a>
-          )}
           <button
             type="button"
             className="header__toggle"

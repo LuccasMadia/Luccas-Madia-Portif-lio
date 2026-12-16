@@ -2,7 +2,6 @@ import { useLayoutEffect, useRef } from 'react';
 import { FiArrowUpRight } from 'react-icons/fi';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { Standoffs } from '../Acrylic/Acrylic';
 import './ServicesDirectory.css';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -18,12 +17,11 @@ const askAbout = (whatsapp, title) =>
 export function ServicesDirectory({ services, whatsapp }) {
   const sectionRef = useRef(null);
 
-  // depois que as placas da hero se abrem: a placa sobe acompanhando a rolagem e assenta, os pinos encaixam
+  // depois que as placas da hero se abrem: a placa sobe acompanhando a rolagem e assenta
   // e, com ela parada, o texto aparece sozinho. Voltando a rolagem, tudo desfaz; quem reduz animações vê tudo parado.
   useLayoutEffect(() => {
     const section = sectionRef.current;
     const board = section.querySelector('.directory__board');
-    const pins = board.querySelectorAll(':scope > .standoff');
     const texts = section.querySelectorAll('.directory__head > *');
     const mm = gsap.matchMedia();
     mm.add('(prefers-reduced-motion: no-preference)', () => {
@@ -51,9 +49,6 @@ export function ServicesDirectory({ services, whatsapp }) {
         },
       });
       rise.fromTo(board, { y: 90, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 1, ease: 'power2.out' });
-      if (pins.length) {
-        rise.fromTo(pins, { scale: 0.3, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 0.3, stagger: 0.05 }, '-=0.25');
-      }
     });
     return () => mm.revert();
   }, []);
@@ -69,7 +64,6 @@ export function ServicesDirectory({ services, whatsapp }) {
         </header>
 
         <div className="directory__board acrylic acrylic--clear">
-          <Standoffs />
           <ul className="directory__list">
             {services.map((service) => (
               <li key={service.id} id={`servico-${service.id}`} className="directory__row">

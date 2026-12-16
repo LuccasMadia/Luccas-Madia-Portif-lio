@@ -52,7 +52,7 @@ export function GoogleReviews({ reviews }) {
         </div>
       </div>
 
-      {/* mesma faixa girando da seção de tecnologias; pausa com o mouse em cima para dar tempo de ler */}
+      {/* faixa girando; pausa com o mouse em cima para dar tempo de ler */}
       <LogoLoop
         logos={reviews.items}
         renderItem={renderReview}

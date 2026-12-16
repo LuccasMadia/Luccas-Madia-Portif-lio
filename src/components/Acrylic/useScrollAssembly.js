@@ -30,7 +30,7 @@ function railGeometry(rail) {
 
 // Monta as placas conforme a rolagem:
 // - [data-reveal]: títulos e textos sobem um pouco e aparecem;
-// - [data-assemble]: a placa sobe e assenta, os pinos encaixam e o reflexo passa uma vez;
+// - [data-assemble]: a placa sobe e assenta e o reflexo passa uma vez;
 // - [data-rail]: o trilho do processo enche e acende as paradas.
 // Só transform e opacidade, cada animação roda uma vez; quem reduz animações vê tudo parado.
 export function useScrollAssembly() {
@@ -49,15 +49,11 @@ export function useScrollAssembly() {
       });
 
       gsap.utils.toArray('[data-assemble]').forEach((el) => {
-        const pins = gsap.utils.toArray(el.querySelectorAll(':scope > .standoff'));
         const tl = gsap.timeline({
           delay: Number(el.dataset.assembleDelay) || 0,
           scrollTrigger: { trigger: el, start: 'top 85%', once: true },
         });
         tl.from(el, { y: 48, autoAlpha: 0, duration: 0.9, ease: 'power3.out' });
-        if (pins.length) {
-          tl.from(pins, { scale: 0.3, autoAlpha: 0, duration: 0.35, ease: 'back.out(2.2)', stagger: 0.06 }, '-=0.4');
-        }
         if (el.classList.contains('acrylic')) {
           tl.fromTo(
             el,
@@ -69,9 +65,11 @@ export function useScrollAssembly() {
       });
     });
 
-    // o trilho do processo: o verde enche conforme a rolagem e cada parada acende quando ele chega no pino.
-    // No computador a seção fica parada no meio da tela enquanto o trilho enche; no celular (trilho em pé)
-    // ele enche com a página andando.
+    // o trilho do processo, em dois tempos:
+    // 1. chegando na seção, o trilho de inox se desenha (os pinos aparecem quando ele passa) e o título entra;
+    // 2. o verde enche conforme a rolagem e cada parada acende (e mostra nome e texto) quando ele chega no pino.
+    // No computador a seção fica parada no meio da tela enquanto o verde enche; no celular (trilho em pé)
+    // tudo acontece com a página andando.
     mm.add(
       {
         wide: '(prefers-reduced-motion: no-preference) and (min-width: 901px)',
@@ -81,14 +79,54 @@ export function useScrollAssembly() {
         const { wide } = context.conditions;
         const rails = gsap.utils.toArray('[data-rail]');
         rails.forEach((rail) => {
-          let geometry = railGeometry(rail);
-          const light = (progress) => {
-            const lit = litStops(geometry.start + progress * geometry.length, geometry.centers);
-            geometry.stops.forEach((stop, i) => stop.classList.toggle('is-lit', i < lit));
-          };
-          rail.classList.add('is-filling'); // com o trilho animado, nome e texto de cada parada só aparecem acesos
-          light(0);
           const section = rail.closest('section') || rail;
+          const title = section.querySelector('.process__title');
+          let geometry = railGeometry(rail);
+          let track = 0;
+          let fill = 0;
+          const update = () => {
+            const laidUpTo = geometry.start + track * geometry.length;
+            const lit = track >= 1 ? litStops(geometry.start + fill * geometry.length, geometry.centers) : 0;
+            geometry.stops.forEach((stop, i) => {
+              stop.classList.toggle('is-laid', geometry.centers[i] <= laidUpTo + 0.5);
+              stop.classList.toggle('is-lit', i < lit);
+            });
+          };
+          const remeasure = () => {
+            geometry = railGeometry(rail);
+            update();
+          };
+          rail.classList.add('is-filling', 'is-drawing'); // o CSS esconde pinos, nomes e textos até a vez deles
+          update();
+
+          // 1. o trilho se desenha; o título entra no fim
+          const draw = gsap.timeline({
+            scrollTrigger: {
+              trigger: wide ? section : rail,
+              start: 'top 85%',
+              end: wide ? 'center center' : 'top 55%',
+              scrub: 0.4,
+              refreshPriority: 2, // medido antes do pin do verde, que começa logo depois
+              invalidateOnRefresh: true,
+              onRefresh: remeasure,
+            },
+          });
+          draw.fromTo(
+            rail,
+            { '--rail-track': 0 },
+            {
+              '--rail-track': 1,
+              duration: 1,
+              ease: 'power1.inOut',
+              onUpdate() {
+                track = Number(gsap.getProperty(rail, '--rail-track')) || 0;
+                update();
+              },
+            },
+          );
+          if (title) draw.fromTo(title, { y: 24, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.45 }, '-=0.15');
+
+          // 2. o verde enche
           gsap.fromTo(
             rail,
             { '--rail-progress': 0 },
@@ -104,24 +142,30 @@ export function useScrollAssembly() {
                     scrub: 0.6,
                     refreshPriority: 1, // o espaço do pin empurra o que vem abaixo: mede este antes dos outros
                     invalidateOnRefresh: true,
-                    onRefresh: () => (geometry = railGeometry(rail)),
-                    onUpdate: (self) => light(self.progress),
+                    onRefresh: remeasure,
+                    onUpdate: (self) => {
+                      fill = self.progress;
+                      update();
+                    },
                   }
                 : {
                     trigger: rail,
-                    start: 'top 80%',
+                    start: 'top 55%',
                     end: 'bottom 45%',
                     scrub: 0.6,
-                    onRefresh: () => (geometry = railGeometry(rail)),
-                    onUpdate: (self) => light(self.progress),
+                    onRefresh: remeasure,
+                    onUpdate: (self) => {
+                      fill = self.progress;
+                      update();
+                    },
                   },
             },
           );
         });
         return () =>
           rails.forEach((rail) => {
-            rail.classList.remove('is-filling');
-            Array.from(rail.children).forEach((stop) => stop.classList.remove('is-lit'));
+            rail.classList.remove('is-filling', 'is-drawing');
+            Array.from(rail.children).forEach((stop) => stop.classList.remove('is-lit', 'is-laid'));
           });
       },
     );

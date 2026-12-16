@@ -7,7 +7,6 @@ function Page() {
     <main>
       <h2 data-reveal>Título</h2>
       <div data-assemble className="acrylic">
-        <span className="standoff" />
         placa
       </div>
     </main>

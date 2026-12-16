@@ -284,22 +284,6 @@ button.btn.btn--primary:hover {
   mix-blend-mode: screen;
 }
 
-/* afastadores de inox nos cantos */
-.standoff {
-  position: absolute;
-  width: 18px;
-  height: 18px;
-  border-radius: 50%;
-  background: #9aa2a3;
-  box-shadow:
-    inset 0 0 0 1px #c9cfd0,
-    2px 3px 3px rgba(0, 0, 0, 0.5);
-  z-index: 3;
-}
-.standoff--tl { top: 16px; left: 16px; }
-.standoff--tr { top: 16px; right: 16px; }
-.standoff--bl { bottom: 16px; left: 16px; }
-.standoff--br { bottom: 16px; right: 16px; }
 
 /* estrelas da nota do Google: ícones desenhados */
 .stars {
@@ -308,4 +292,10 @@ button.btn.btn--primary:hover {
   color: #fbbf24;
   font-size: 0.95em;
   vertical-align: -0.1em;
+}
+
+/* o que entra pelos lados nas transições de rolagem (ex.: projetos chegando pela direita) não cria rolagem
+   lateral; clip, e não hidden, para não virar uma caixa de rolagem e não quebrar sticky e pins */
+main {
+  overflow-x: clip;
 }

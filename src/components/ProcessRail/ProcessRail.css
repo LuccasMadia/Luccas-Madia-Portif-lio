@@ -33,6 +33,9 @@
   border-radius: 3px;
   background: linear-gradient(180deg, #d9dddd, #6b7273 60%, #3d4243);
   box-shadow: 0 3px 4px rgba(0, 0, 0, 0.5);
+  /* o trilho se desenha da esquerda pra direita ao chegar na seção (--rail-track vem do useScrollAssembly) */
+  transform-origin: left center;
+  transform: scaleX(var(--rail-track, 1));
 }
 
 .process__stop {
@@ -76,6 +79,22 @@
   transform-origin: left center;
   transform: scaleX(var(--rail-progress, 0));
   pointer-events: none;
+}
+
+/* enquanto o trilho se desenha, cada pino só aparece quando ele passa; o primeiro fica cinza até acender */
+.process__rail.is-drawing .process__pin {
+  transition: background-color 0.3s var(--ease-out), box-shadow 0.3s var(--ease-out), transform 0.35s var(--ease-out),
+    opacity 0.35s var(--ease-out);
+}
+
+.process__rail.is-drawing .process__stop:not(.is-laid) .process__pin {
+  opacity: 0;
+  transform: scale(0.3);
+}
+
+.process__rail.is-drawing .process__stop:first-child:not(.is-lit) .process__pin {
+  background: #9aa2a3;
+  box-shadow: inset 0 0 0 1px #c9cfd0, 2px 3px 3px rgba(0, 0, 0, 0.5);
 }
 
 /* com o trilho enchendo (classe posta pelo useScrollAssembly), nome e texto só aparecem quando o verde chega no pino */
@@ -130,6 +149,8 @@
     right: auto;
     width: 3px;
     height: auto;
+    transform-origin: center top;
+    transform: scaleY(var(--rail-track, 1));
   }
   .process__stop {
     padding: 0 0 2rem 2.75rem;
