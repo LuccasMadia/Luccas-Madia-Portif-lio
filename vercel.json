@@ -1,3 +1,10 @@
 {
-  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+  "rewrites": [
+    { "source": "/MacSolda", "destination": "/MacSolda/index.html" },
+    { "source": "/MacSolda/", "destination": "/MacSolda/index.html" },
+    { "source": "/(.*)", "destination": "/index.html" }
+  ],
+  "redirects": [
+    { "source": "/macsolda", "destination": "/MacSolda", "permanent": false }
+  ]
 }

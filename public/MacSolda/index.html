@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Levantamento bot WhatsApp</title>
+<meta name="claude:search" content="Formulário uma pergunta por vez para levantamento de um bot de atendimento no WhatsApp de uma loja de parafusos e peças. Cartão escuro centralizado com barra de progresso, botões Voltar e Continuar, e no fim o cliente envia as respostas pelo WhatsApp ou copia. Visual Madia Consultoria: acrílico preto sobre parede grafite, ações em verde-água.">
+<link rel="icon" href="/MacSolda/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--wall:#202020;--raised:#2a2a2a;--ice:#eafffb;--gray:#9aaba8;--hair:rgba(234,255,251,.12);--edge2:rgba(234,255,251,.26);--clear:rgba(234,255,251,.045);--teal:#2dd4bf;--lit:#5ee6d3;--tink:#04211c;--steel:#9aa2a3;--rim:#c9cfd0;--ease:cubic-bezier(.16,1,.3,1)}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--wall)}
+body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.25rem;padding:clamp(1rem,4vw,2.5rem) clamp(.75rem,4vw,2rem);color:var(--ice);font:1.0625rem/1.6 "Hanken Grotesk",system-ui,sans-serif;-webkit-font-smoothing:antialiased;background:radial-gradient(ellipse 70% 55% at 50% 0%,#2e3332,transparent 70%),radial-gradient(ellipse 50% 40% at 100% 100%,rgba(45,212,191,.06),transparent 70%),var(--wall)}
+::selection{background:var(--teal);color:var(--tink)}
+h1,h2{font-family:"Familjen Grotesk","Hanken Grotesk",sans-serif;font-weight:600;margin:0;text-wrap:balance}
+.brand{display:flex;align-items:center;gap:.6rem;color:var(--gray);font-size:.95rem}
+.brand img{width:40px;height:auto}
+.brand b{color:var(--ice);font-family:"Familjen Grotesk";font-weight:600;letter-spacing:-.01em}
+/* cartão: placa de acrílico preto */
+.card{position:relative;width:100%;max-width:600px;border-radius:22px;padding:clamp(1.75rem,5vw,2.5rem) clamp(1.25rem,5vw,2.5rem);background:linear-gradient(160deg,#0d0f0f,#050606 55%,#000);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),inset 0 0 0 1px rgba(255,255,255,.07),0 0 0 1px rgba(45,212,191,.10),0 18px 40px -12px rgba(0,0,0,.8),0 0 60px -20px rgba(45,212,191,.25)}
+.top{display:flex;align-items:center;gap:14px;margin-bottom:1.75rem}
+.area{margin:0 0 .6rem;color:var(--teal);font:600 .8rem "Hanken Grotesk",sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.meter{flex:1;height:6px;background:var(--raised);border-radius:999px;overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--teal);border-radius:999px;transition:width .45s var(--ease)}
+.count{color:var(--gray);font-size:.9rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+.step{animation:in .45s var(--ease)}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.step h2{font-size:clamp(1.3rem,4vw,1.6rem);line-height:1.25;letter-spacing:-.02em}
+.step h2:focus{outline:none}
+.h{color:var(--gray);font-size:.98rem;margin:.5rem 0 0}
+.st{display:inline-block;width:.8em;height:.8em;vertical-align:-.02em;margin-left:.35em;fill:var(--teal)}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:1.25rem}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.chip span{display:inline-flex;align-items:center;min-height:48px;padding:.6rem 1.1rem;border:1px solid var(--edge2);border-radius:999px;font-size:.98rem;font-weight:550;color:var(--ice);cursor:pointer;transition:background .25s var(--ease),color .25s var(--ease),border-color .25s var(--ease)}
+.chip:hover span{border-color:var(--teal)}
+.chip input:checked+span{background:var(--teal);border-color:var(--teal);color:var(--tink)}
+:focus-visible,.chip input:focus-visible+span{outline:2px solid var(--teal);outline-offset:3px}
+textarea,input[type=text]{width:100%;margin-top:1.25rem;font:16px/1.5 "Hanken Grotesk",sans-serif;color:var(--ice);background:var(--clear);border:1px solid var(--edge2);border-radius:14px;padding:.85rem 1rem;transition:border-color .25s var(--ease),box-shadow .25s var(--ease)}
+textarea:focus,input[type=text]:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(45,212,191,.18)}
+textarea::placeholder,input::placeholder{color:var(--gray);opacity:.8}
+textarea{min-height:110px;resize:vertical}
+input.c{margin-top:.75rem}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:2rem}
+.nav .p{margin-left:auto}
+.hint{margin:.9rem 0 0;color:var(--gray);font-size:.85rem;text-align:right}
+button,.btn{font:650 .98rem "Hanken Grotesk",sans-serif;min-height:48px;padding:.75rem 1.35rem;border-radius:999px;border:0;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:.5rem;transition:background .25s var(--ease),color .25s var(--ease),border-color .25s var(--ease)}
+button:active,.btn:active{transform:translateY(1px)}
+button svg,.btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.p{background:var(--teal);color:var(--tink)}.p:hover{background:var(--lit)}
+.s{background:transparent;color:var(--gray);border:1px solid var(--hair)}.s:hover{color:var(--ice);border-color:var(--edge2)}
+.g{background:transparent;color:var(--gray);padding-inline:.75rem}.g:hover{color:var(--ice)}
+.wa svg{fill:currentColor;stroke:none;width:20px;height:20px}
+/* boas-vindas */
+.welcome h1{font-size:clamp(1.8rem,6vw,2.5rem);line-height:1.08;letter-spacing:-.03em;color:rgba(234,255,251,.94)}
+.welcome p{color:var(--gray);margin:1rem 0 0}
+.welcome ul{margin:1.25rem 0 0;padding:0;list-style:none;display:grid;gap:.5rem;color:var(--ice);font-size:.98rem}
+.welcome li{display:flex;gap:.6rem;align-items:flex-start}
+.welcome li::before{content:"";flex:none;width:9px;height:9px;margin-top:.55em;border-radius:50%;background:var(--steel);box-shadow:inset 0 0 0 1px var(--rim)}
+.welcome .nav .p{margin-left:0}
+.for{margin:0 0 .75rem;color:var(--gray);font-size:.9rem}.for b{color:var(--ice)}
+/* revisão */
+#falta{color:var(--gray);margin:.6rem 0 0}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin:1.5rem 0 .75rem}
+.acts .wa{flex:1 1 220px}
+#msg{font-size:.95rem;color:var(--teal);min-height:1.5em;margin:0 0 .5rem}
+.sum{max-height:300px;overflow:auto;border:1px solid var(--hair);border-radius:14px;background:var(--clear)}
+.sum button{display:block;width:100%;text-align:left;border-radius:0;min-height:0;padding:.75rem 1rem;background:none;color:var(--ice);font-weight:400;border-bottom:1px solid var(--hair)}
+.sum button:last-child{border-bottom:0}
+.sum button:hover{background:rgba(234,255,251,.04)}
+.sum small{display:block;color:var(--gray);font-size:.85rem;margin-bottom:.15rem}
+.sum .empty{padding:1rem;color:var(--gray);margin:0}
+footer{color:var(--gray);font-size:.85rem;text-align:center}
+footer a{color:var(--gray)}footer a:hover{color:var(--teal)}
+@media(max-width:480px){.nav .p{flex:1}.hint{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="brand"><img src="/MacSolda/logo.png" alt=""><span><b>Madia Consultoria</b></span></div>
+<main class="card">
+  <div id="head" class="head" hidden>
+    <p class="area" id="area"></p>
+    <div class="top"><div class="meter" aria-hidden="true"><i id="fill"></i></div><span class="count" id="count"></span></div>
+  </div>
+  <form id="f" autocomplete="off"></form>
+</main>
+<footer>Salvo automaticamente neste aparelho · <a href="https://wa.me/5567998746300" target="_blank" rel="noopener">Dúvidas? Fale com a Madia</a></footer>
+
+<script>
+{
+const S=[
+ {id:"emp",t:"Sobre a empresa",q:[
+  {id:"empresa",q:"Nome da empresa",k:"text"},
+  {id:"nome",q:"Seu nome e função",k:"text",p:"Ex.: João, gerente"},
+ ]},
+ {id:"hoje",t:"Atendimento hoje",q:[
+  {id:"volume",s:1,q:"Quantas mensagens chegam por dia no WhatsApp, em média?",k:"one",no:1,o:["Até 20","20 a 50","50 a 150","Mais de 150","Não sei"]},
+  {id:"pico",q:"Quando o WhatsApp fica mais cheio?",k:"many",o:["Começo da manhã","Hora do almoço","Fim da tarde","Segunda-feira","Sábado","Começo do mês","Não tem pico"]},
+  {id:"equipe",s:1,q:"Quantas pessoas respondem o WhatsApp hoje?",k:"one",no:1,o:["Só 1 pessoa","2 a 3","4 a 6","Mais de 6"]},
+  {id:"ferramenta",q:"O que vocês usam hoje para atender?",k:"one",o:["WhatsApp comum","WhatsApp Business","Plataforma (Blip, Zenvia, Take…)"]},
+  {id:"gargalos",q:"Quais são os maiores problemas do atendimento atual?",k:"many",o:["Demora para responder","Cliente desiste sem comprar","Mesmas perguntas toda hora","Mensagens esquecidas","Difícil saber o histórico do cliente","Atendente sobrecarregado"]},
+  {id:"horario",s:1,q:"Qual é o horário de atendimento da loja?",h:"Dias e horários, incluindo sábado e intervalo de almoço, se houver.",k:"text",p:"Ex.: seg a sex 7h30–18h, sáb 8h–12h"},
+  {id:"preAtendimento",s:1,q:"Fora desse horário, o bot deve fazer um pré-atendimento?",h:"No pré-atendimento o bot informa o horário da loja, entende o que o cliente precisa e deixa tudo resumido. No próximo horário comercial, um atendente assume e finaliza. Quem não for atendido ou desistir no meio do caminho entra nos relatórios.",k:"one",no:1,o:["Sim, sempre","Sim, mas o cliente escolhe se quer adiantar","Não, só avisar o horário"]},
+ ]},
+ {id:"pedidos",t:"O que os clientes pedem",q:[
+  {id:"assuntos",s:1,q:"Quais são os assuntos mais comuns?",k:"many",o:["Orçamento","Preço","Estoque / disponibilidade","Prazo e entrega","Status do pedido","Troca / devolução","Nota fiscal / boleto","Dúvida técnica (qual peça usar)"]},
+  {id:"responsavel",s:1,q:"Tem alguém responsável por cada setor, ou qualquer pessoa pode responder?",k:"one",no:1,o:["Cada setor tem um responsável","Qualquer pessoa responde","Um pouco dos dois"]},
+  {id:"tipoCliente",q:"Quem são os clientes?",k:"many",o:["Consumidor final","Oficinas / mecânicos","Indústrias","Construtoras","Serralherias","Revendas"]},
+  {id:"tipoDiferente",q:"Algum tipo de cliente é atendido de forma diferente?",k:"many",o:["Não, todos iguais","Preço diferente","Prazo diferente","Atendente específico","Pagamento faturado"]},
+  {id:"comoPedem",q:"Como os clientes costumam descrever a peça?",k:"many",o:["Foto","Medidas","Código da peça","Descrição vaga (“parafuso do portão”)","Áudio","Levam a peça na loja"]},
+  {id:"infoNecessaria",q:"O que o atendente sempre precisa perguntar antes de conseguir ajudar?",k:"many",o:["Medida","Material","Quantidade","Foto da peça","Onde a peça vai ser usada","CPF / CNPJ","Cidade / endereço"]},
+ ]},
+ {id:"produtos",t:"Produtos, preços e estoque",q:[
+  {id:"catalogo",s:1,q:"Onde está a lista de produtos?",k:"one",o:["Sistema de gestão (ERP)","Planilha Excel","PDF / catálogo impresso","Não temos lista"]},
+  {id:"botInforma",s:1,q:"O bot pode informar preço e estoque sozinho?",h:"Obs.: só é possível se houver uma lista de estoque atualizada.",k:"one",no:1,o:["Sim, preço e estoque","Só estoque","Só preço","Não, sempre um atendente"]},
+  {id:"erp",q:"Usam algum sistema de gestão? Se sim, qual?",k:"one",o:["Não usamos","Bling","Tiny","Omie","Conta Azul"]},
+  {id:"entrega",q:"Fazem entrega?",k:"one",o:["Sim, só na cidade","Sim, cidade e região","Sim, para todo o Brasil","Não, só retirada na loja"]},
+  {id:"pagamento",q:"Formas de pagamento",k:"many",o:["Pix","Cartão","Boleto","Dinheiro","Faturado a prazo"]},
+  {id:"vendaWpp",q:"Fecham vendas pelo próprio WhatsApp?",k:"one",no:1,o:["Sim","Às vezes","Não"]},
+ ]},
+ {id:"humano",t:"Passagem para o atendente",q:[
+  {id:"quandoPassar",s:1,q:"Em quais situações o bot deve chamar um atendente na hora?",k:"many",o:["Cliente pede para falar com alguém","Cliente irritado","Pedido grande","Dúvida técnica","Reclamação","Pedido de desconto","Sempre, depois de entender o pedido"]},
+  {id:"resumo",q:"O que o atendente quer ver no resumo ao assumir a conversa?",k:"many",o:["Nome e empresa","O que o cliente quer","Medidas e quantidade","Urgência","Histórico de compras","Cidade / entrega","Fotos enviadas"]},
+  {id:"ondeAtende",q:"Onde os atendentes vão trabalhar?",k:"one",no:1,o:["Celular","Computador","Os dois"]},
+ ]},
+ {id:"aprende",t:"Aprendizado do bot",q:[
+  {id:"aprovador",s:1,q:"Quem pode aprovar as respostas novas que o bot aprender com os atendentes?",h:"O bot sugere respostas a partir das conversas, e essa pessoa revisa antes de ele começar a usar.",k:"one",o:["O dono","O gerente","Um atendente de confiança"]},
+  {id:"nunca",q:"O que o bot nunca deve responder sozinho?",k:"many",o:["Preço","Prazo de entrega","Desconto","Garantia","Troca / devolução","Disponibilidade em estoque"]},
+  {id:"respostasProntas",q:"Já existe uma lista de perguntas frequentes ou respostas prontas?",k:"one",no:1,o:["Sim, por escrito","Só de cabeça","Não temos"]},
+ ]},
+ {id:"relatorio",t:"Métricas e relatórios",q:[
+  {id:"metricas",s:1,q:"O que você quer acompanhar?",k:"many",o:["Quantidade de atendimentos","Assuntos mais pedidos","Produtos mais procurados","Tempo de resposta","Vendas que vieram do WhatsApp","Clientes não atendidos","Clientes que desistiram no meio da conversa","Atendimentos fora do horário","Desempenho por atendente","Horários de maior movimento"]},
+  {id:"quemRecebe",q:"Quem deve receber o relatório?",k:"many",o:["O dono","O gerente","Os vendedores"]},
+  {id:"formato",q:"Como prefere receber?",k:"many",o:["Painel na internet","PDF por e-mail","Mensagem no WhatsApp"]},
+  {id:"frequencia",q:"Com que frequência?",k:"one",no:1,o:["Diário","Semanal","Mensal"]},
+ ]},
+ {id:"tom",t:"Tom e marca",q:[
+  {id:"apresenta",q:"Como o bot deve se apresentar?",k:"one",no:1,r:{"Com um nome próprio":"Qual nome?"},o:["Assistente virtual, sem nome","Com um nome próprio","Tanto faz"]},
+  {id:"tomVoz",q:"Jeito de falar",k:"one",no:1,o:["Formal","Simpático e direto","Descontraído"]},
+  {id:"regras",q:"Alguma regra de comunicação?",k:"many",o:["Sem regras especiais","Não usar emojis","Não usar gírias","Não prometer prazo","Não falar de concorrentes"]},
+ ]},
+ {id:"tecnico",t:"Número e dados",q:[
+  {id:"numero",s:1,q:"O bot vai usar o número de WhatsApp atual ou um número novo?",h:"Na versão oficial do WhatsApp para empresas, o número sai do aplicativo comum e passa a funcionar só pelo sistema.",k:"one",no:1,o:["Número atual","Número novo","Não sei"]},
+  {id:"lgpd",q:"Podemos guardar o histórico das conversas? Por quanto tempo?",k:"one",no:1,o:["Sim, por 6 meses","Sim, por 1 ano","Sim, sem prazo","Não guardar","Não sei"]},
+  {id:"extra",q:"Mais alguma coisa que devemos saber?",k:"area"},
+ ]},
+];
+
+const KEY="levantamento-bot-v1";
+let A={};
+try{A=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){A={}}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const all=S.flatMap(s=>s.q.map(x=>(x.sec=s,x)));
+const T=all.length, LAST=T+1;
+const STAR='<svg class="st" viewBox="0 0 24 24" role="img" aria-label="importante"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 20.9l1.6-7L2 9.2l7.1-.6z"/></svg>';
+const ARR_R='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+const ARR_L='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>';
+const WA='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3z"/></svg>';
+
+const opts=x=>x.no?x.o:[...x.o,"Outro"];
+const rev=x=>x.no?(x.r||{}):{...(x.r||{}),Outro:"Qual?"};
+const qHtml=(x,n)=>{
+  let body="";
+  if(x.k==="text")body=`<input type="text" id="${x.id}" name="${x.id}" aria-labelledby="l-${x.id}" placeholder="${esc(x.p||"Digite sua resposta…")}">`;
+  else if(x.k==="area")body=`<textarea id="${x.id}" name="${x.id}" aria-labelledby="l-${x.id}" placeholder="Digite sua resposta…"></textarea>`;
+  else{
+    const t=x.k==="one"?"radio":"checkbox";
+    body=`<div class="opts" role="group" aria-labelledby="l-${x.id}">${opts(x).map((o,i)=>`<label class="chip"><input type="${t}" id="${x.id}-${i}" name="${x.id}" value="${esc(o)}"><span>${esc(o)}</span></label>`).join("")}</div>`
+    +(Object.keys(rev(x)).length?`<input type="text" class="c" id="${x.id}_c" name="${x.id}_c" aria-labelledby="l-${x.id}" hidden>`:"");
+  }
+  const h=x.h||(x.k==="many"?"Pode marcar mais de uma.":"");
+  return `<div class="step" data-i="${n}" hidden><h2 id="l-${x.id}" tabindex="-1">${esc(x.q)}${x.s?STAR:""}</h2>${h?`<p class="h">${esc(h)}</p>`:""}${body}
+  <div class="nav"><button type="button" class="s" data-go="${n-1}">${ARR_L}Voltar</button><button type="button" class="p" data-go="${n+1}">${n===T?"Revisar":"Continuar"}${ARR_R}</button></div>${x.k==="text"?'<p class="hint">ou aperte Enter</p>':""}</div>`;
+};
+const f=document.getElementById("f");
+f.innerHTML=
+ `<div class="step welcome" data-i="0" hidden>
+   <p class="for">Levantamento para <b>Mac Soldas</b></p>
+   <h1 tabindex="-1">Vamos desenhar o seu atendimento no WhatsApp</h1>
+   <p>Suas respostas definem como o bot vai atender, para quem vai passar cada conversa e quais relatórios você vai receber.</p>
+   <ul>
+    <li>Uma pergunta por vez, ${T} no total, cerca de 15 minutos.</li>
+    <li>Pode pular o que não souber e voltar depois. Nada se perde se fechar a página.</li>
+    <li><span>Perguntas com ${STAR.replace('class="st"','class="st" style="margin:0"')} são as mais importantes.</span></li>
+   </ul>
+   <div class="nav"><button type="button" class="p" data-go="1" id="start">Começar${ARR_R}</button></div>
+  </div>`
+ +all.map((x,i)=>qHtml(x,i+1)).join("")
+ +`<div class="step" data-i="${LAST}" hidden>
+   <h2 tabindex="-1">Revisar e enviar</h2>
+   <p id="falta"></p>
+   <div class="acts">
+    <a class="btn p wa" id="wa" href="https://wa.me/5567998746300" target="_blank" rel="noopener">${WA}Enviar para a Madia</a>
+    <button type="button" class="s" id="copy">Copiar</button>
+   </div>
+   <p id="msg" role="status"></p>
+   <div class="sum" id="sum"></div>
+   <div class="nav"><button type="button" class="s" data-go="${T}">${ARR_L}Voltar</button><button type="button" class="g" id="clear">Limpar tudo</button></div>
+  </div>`;
+
+// restaurar respostas
+for(const x of all){
+  const v=A[x.id];
+  if(x.k==="text"||x.k==="area"){if(v)document.getElementById(x.id).value=v}
+  else{
+    const vals=Array.isArray(v)?v:(v?[v]:[]);
+    f.querySelectorAll(`input[name="${x.id}"]`).forEach(i=>{i.checked=vals.includes(i.value)});
+    const cb=document.getElementById(x.id+"_c");if(cb&&A[x.id+"_c"])cb.value=A[x.id+"_c"];
+  }
+}
+// radio desmarca ao clicar de novo
+f.addEventListener("click",e=>{
+  const i=e.target.closest('input[type=radio]');if(!i)return;
+  if(i.dataset.was==="1"){i.checked=false;i.dataset.was="";sync(all.find(q=>q.id===i.name),false);save()}
+  else{f.querySelectorAll(`input[name="${i.name}"]`).forEach(r=>r.dataset.was="");i.dataset.was="1"}
+});
+f.querySelectorAll("input[type=radio]:checked").forEach(r=>r.dataset.was="1");
+const val=x=>{
+  if(x.k==="text"||x.k==="area")return document.getElementById(x.id).value.trim();
+  const c=[...f.querySelectorAll(`input[name="${x.id}"]:checked`)].map(i=>i.value);
+  return x.k==="one"?(c[0]||""):c;
+};
+const box=x=>document.getElementById(x.id+"_c");
+const open=x=>{if(x.k!=="one"&&x.k!=="many"||!box(x))return null;const v=val(x);return (Array.isArray(v)?v:[v]).find(o=>rev(x)[o])||null};
+const com=x=>open(x)?box(x).value.trim():"";
+const sync=(x,focus)=>{const b=box(x);if(!b)return;const o=open(x);const was=!b.hidden;b.hidden=!o;if(o){b.placeholder=rev(x)[o];if(focus&&!was)b.focus()}};
+const has=x=>{const v=val(x);return (Array.isArray(v)?v.length>0:!!v)||!!com(x)};
+all.forEach(x=>sync(x,false));
+const ans=x=>{const c=com(x);let v=val(x);v=(Array.isArray(v)?v:[v]).filter(Boolean).map(o=>c&&rev(x)[o]?(o==="Outro"?c:o+": "+c):o);return v.join(", ")};
+
+let cur=0;
+function render(){
+  const faltam=all.filter(x=>x.s&&!has(x));
+  document.getElementById("falta").textContent=faltam.length?`Ainda faltam ${faltam.length} perguntas importantes. Pode enviar assim mesmo e completar depois.`:"Todas as perguntas importantes foram respondidas. Obrigado!";
+  const lines=["*Levantamento – bot de WhatsApp*"];
+  let html="";
+  for(const s of S){
+    const qs=s.q.filter(has);if(!qs.length)continue;
+    lines.push("",`*${s.t}*`);
+    for(const x of qs){lines.push(`• ${x.q}`,`  ${ans(x)}`);html+=`<button type="button" data-go="${all.indexOf(x)+1}"><small>${esc(x.q)}</small>${esc(ans(x))}</button>`}
+  }
+  const txt=lines.length>1?lines.join("\n"):"Nenhuma resposta ainda.";
+  document.getElementById("sum").innerHTML=html||'<p class="empty">Nenhuma resposta ainda.</p>';
+  document.getElementById("wa").href="https://wa.me/5567998746300?text="+encodeURIComponent(txt);
+  return txt;
+}
+function save(){
+  A={};
+  for(const x of all){const v=val(x);if(Array.isArray(v)?v.length:v)A[x.id]=v;const c=com(x);if(c)A[x.id+"_c"]=c}
+  try{localStorage.setItem(KEY,JSON.stringify(A))}catch(e){}
+  if(cur===LAST)render();
+}
+f.addEventListener("input",save);
+f.addEventListener("change",e=>{const x=all.find(q=>q.id===e.target.name);if(x)sync(x,true);save()});
+f.addEventListener("submit",e=>e.preventDefault());
+f.addEventListener("keydown",e=>{
+  if(e.key==="Enter"&&e.target.matches('input[type=text]')){e.preventDefault();go(cur+1,true)}
+});
+const msg=document.getElementById("msg");
+document.getElementById("copy").addEventListener("click",async()=>{
+  const t=render();
+  try{await navigator.clipboard.writeText(t);msg.textContent="Respostas copiadas. Agora é só colar na conversa ou no e-mail."}
+  catch(e){msg.textContent="Não deu para copiar automaticamente. Use o botão Enviar para a Madia."}
+});
+let armed=false;
+document.getElementById("clear").addEventListener("click",e=>{
+  const b=e.currentTarget;
+  if(!armed){armed=true;b.textContent="Confirmar: apagar tudo?";setTimeout(()=>{armed=false;b.textContent="Limpar tudo"},4000);return}
+  armed=false;b.textContent="Limpar tudo";f.reset();f.querySelectorAll("input[type=radio]").forEach(r=>r.dataset.was="");all.forEach(x=>sync(x,false));save();render();msg.textContent="Respostas apagadas.";
+});
+const head=document.getElementById("head");
+function go(i,focus){
+  cur=Math.max(0,Math.min(i,LAST));
+  f.querySelectorAll(".step").forEach(el=>{el.hidden=+el.dataset.i!==cur});
+  head.hidden=cur===0;
+  if(cur>0){
+    document.getElementById("area").textContent=cur===LAST?"Final":all[cur-1].sec.t;
+    document.getElementById("count").textContent=cur===LAST?`${T} / ${T}`:`${cur} / ${T}`;
+    document.getElementById("fill").style.width=(Math.min(cur,T)/T*100)+"%";
+  }
+  if(cur===LAST)render();
+  try{localStorage.setItem(KEY+"-pos",cur)}catch(e){}
+  if(focus){
+    const st=f.querySelector(`.step[data-i="${cur}"]`);
+    const fld=st.querySelector('input[type=text]:not(.c),textarea');
+    (fld&&matchMedia("(pointer:fine)").matches?fld:st.querySelector("h1,h2")).focus({preventScroll:true});
+    document.querySelector(".card").scrollIntoView({block:"nearest"});
+  }
+}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b)go(+b.dataset.go,true)});
+let start=0;try{start=+(localStorage.getItem(KEY+"-pos")||0)||0}catch(e){}
+go(start,false);
+}
+</script>
+</body>
+</html>
