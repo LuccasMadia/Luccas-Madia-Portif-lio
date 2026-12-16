@@ -8,9 +8,8 @@ export function Clients({ media, reviews }) {
 
   return (
     <section id="clientes" className="clients">
-      <p className="section-label">Clientes</p>
-      <h2 className="section-title clients__title">Quem já trabalha comigo</h2>
-      <p className="clients__lead">
+      <h2 className="section-title clients__title" data-reveal>Quem já trabalha comigo</h2>
+      <p className="clients__lead" data-reveal>
         Negócios de verdade, com resultado de verdade. Veja quem já usa as placas, os sites e os sistemas.
       </p>
       {shouldShowMedia(media) && <ClientMediaGrid media={media} />}

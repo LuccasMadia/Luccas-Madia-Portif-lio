@@ -1,17 +1,18 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Header } from '../components/Header/Header';
-import { Hero } from '../components/Hero/Hero';
-import { Services } from '../components/Services/Services';
-import { ServicesFlight } from '../components/ServicesFlight/ServicesFlight';
+import { HeroPlaque } from '../components/HeroPlaque/HeroPlaque';
+import { ServicesDirectory } from '../components/ServicesDirectory/ServicesDirectory';
+import { ProcessRail } from '../components/ProcessRail/ProcessRail';
 import { Projects } from '../components/Projects/Projects';
 import { Clients } from '../components/Clients/Clients';
 import { hasClientsContent } from '../components/Clients/clientsData';
 import { Skills } from '../components/Skills/Skills';
 import { Contact } from '../components/Contact/Contact';
 import { Footer } from '../components/Footer/Footer';
-import { CustomCursor } from '../components/CustomCursor/CustomCursor';
 import { WhatsAppButton } from '../components/WhatsAppButton/WhatsAppButton';
 import { WelcomeIntro, shouldShowIntro } from '../components/WelcomeIntro/WelcomeIntro';
+import { useSheen } from '../components/Acrylic/Acrylic';
+import { useScrollAssembly } from '../components/Acrylic/useScrollAssembly';
 import { about, services, projects, socials, clientMedia, googleReviews } from '../data/content';
 
 export function Home() {
@@ -20,6 +21,8 @@ export function Home() {
   const [heroReady, setHeroReady] = useState(!showIntro);
   const startHero = useCallback(() => setHeroReady(true), []);
   const finishIntro = useCallback(() => setShowIntro(false), []);
+  useSheen();
+  useScrollAssembly();
 
   useEffect(() => {
     if (!window.location.hash) return;
@@ -30,12 +33,22 @@ export function Home() {
   return (
     <>
       {showIntro && <WelcomeIntro onLeave={startHero} onDone={finishIntro} />}
-      <CustomCursor />
-      <Header name={about.name} showClients={hasClientsContent(clientMedia, googleReviews)} ready={heroReady} />
+      <Header
+        name={about.name}
+        whatsapp={socials.whatsapp}
+        showClients={hasClientsContent(clientMedia, googleReviews)}
+        ready={heroReady}
+      />
       <main>
-        <Hero about={about} services={services} ready={heroReady} />
-        <Services services={services} />
-        <ServicesFlight services={services} />
+        <HeroPlaque
+          about={about}
+          services={services}
+          reviews={googleReviews}
+          whatsapp={socials.whatsapp}
+          ready={heroReady}
+        />
+        <ServicesDirectory services={services} whatsapp={socials.whatsapp} />
+        <ProcessRail />
         <Projects projects={projects} />
         <Clients media={clientMedia} reviews={googleReviews} />
         <Skills />

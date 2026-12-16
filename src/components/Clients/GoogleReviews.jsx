@@ -1,5 +1,6 @@
 import { LogoLoop } from '../LogoLoop/LogoLoop';
-import { formatMonthYear, formatRating, renderStars } from './clientsData';
+import { formatMonthYear, formatRating } from './clientsData';
+import { Stars } from '../Stars/Stars';
 
 const external = { target: '_blank', rel: 'noopener noreferrer' };
 
@@ -7,7 +8,7 @@ function renderReview(review) {
   return (
     <article className="google-reviews__card">
       <div className="google-reviews__stars" role="img" aria-label={`Nota ${review.rating} de 5`}>
-        {renderStars(review.rating)}
+        <Stars rating={review.rating} />
       </div>
       <p className="google-reviews__text">{`“${review.text}”`}</p>
       <div className="google-reviews__author">
@@ -28,7 +29,7 @@ export function GoogleReviews({ reviews }) {
 
   return (
     <div className="google-reviews">
-      <div className="google-reviews__summary">
+      <div className="google-reviews__summary" data-assemble>
         <div className="google-reviews__score">
           <span className="google-reviews__logo" aria-hidden="true">
             G
@@ -36,7 +37,7 @@ export function GoogleReviews({ reviews }) {
           <span className="google-reviews__rating">{rating}</span>
           <div>
             <div className="google-reviews__stars" role="img" aria-label={`Nota ${rating} de 5`}>
-              {renderStars(reviews.rating)}
+              <Stars rating={reviews.rating} />
             </div>
             <div className="google-reviews__total">{`${reviews.total} avaliações no Google`}</div>
           </div>

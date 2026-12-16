@@ -1,0 +1,130 @@
+.directory {
+  padding: var(--section) var(--gutter);
+  background: linear-gradient(180deg, #1c1c1c 0%, var(--bg) 30%);
+}
+
+.directory__inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+}
+
+.directory__head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 1rem 4rem;
+  align-items: end;
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+
+.directory__head .section-title {
+  margin: 0;
+  max-width: 13ch;
+}
+
+.directory__lead {
+  margin: 0;
+  max-width: 42ch;
+  color: var(--text-muted);
+  font-size: 1.1rem;
+}
+
+.directory__board {
+  padding: clamp(1.75rem, 3vw, 2.75rem) clamp(1.5rem, 4vw, 3.5rem);
+}
+
+.directory__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.directory__row {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) auto;
+  gap: 0.5rem 2.5rem;
+  align-items: center;
+  padding: clamp(1.4rem, 2.6vw, 2rem) 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.directory__row:last-child {
+  border-bottom: none;
+}
+
+.directory__name {
+  font-size: clamp(1.75rem, 3.6vw, 2.9rem);
+  letter-spacing: -0.03em;
+  transition: color 0.3s var(--ease-out);
+}
+
+.directory__text {
+  margin: 0;
+  max-width: 38ch;
+  color: var(--text-muted);
+}
+
+.directory__ask {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 48px;
+  padding: 0 1.1rem;
+  border-radius: 999px;
+  border: 1px solid var(--acrylic-edge-strong);
+  font-weight: 650;
+  font-size: 0.95rem;
+  white-space: nowrap;
+  transition: background 0.25s var(--ease-out), color 0.25s var(--ease-out), border-color 0.25s var(--ease-out);
+}
+
+.directory__ask svg {
+  transition: transform 0.3s var(--ease-out);
+}
+
+.directory__row:hover .directory__name {
+  color: var(--accent);
+}
+
+.directory__ask:hover,
+.directory__ask:focus-visible {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.directory__ask:hover svg {
+  transform: translate(2px, -2px);
+}
+
+@media (max-width: 900px) {
+  .directory__head {
+    grid-template-columns: 1fr;
+  }
+  .directory__row {
+    grid-template-columns: 1fr auto;
+    gap: 0.4rem 1rem;
+  }
+  .directory__name {
+    grid-column: 1 / -1;
+  }
+  .directory__text {
+    grid-column: 1;
+  }
+  .directory__ask {
+    grid-column: 2;
+    grid-row: 2;
+  }
+}
+
+@media (max-width: 480px) {
+  .directory__row {
+    grid-template-columns: 1fr;
+  }
+  .directory__ask {
+    grid-column: 1;
+    grid-row: auto;
+    justify-self: start;
+    margin-top: 0.4rem;
+  }
+}

@@ -25,7 +25,7 @@ const languages = [
 // Só a faixa de tecnologias rolando; a antiga seção "Competências & Habilidades" saiu.
 export function Skills() {
   return (
-    <section id="tecnologias" className="skills" aria-label="Tecnologias">
+    <section id="tecnologias" className="skills" aria-label="Tecnologias" data-reveal data-stack-join>
       <LogoLoop
         logos={languages}
         speed={60}

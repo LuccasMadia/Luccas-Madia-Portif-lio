@@ -41,7 +41,7 @@ import leoPoster from '../assets/clientes/video-0868-poster.jpg';
 export const about = {
   name: 'Luccas Madia',
   company: 'Madia Consultoria',
-  heroDescription: 'Sites, sistemas e presença no Google para negócios que querem ser encontrados e lembrados.',
+  heroDescription: 'Sites, sistemas, automação, Google Meu Negócio e placas NFC, feitos sob medida para o seu negócio.',
   role: 'Desenvolvedor & Consultor de Gestão',
   tagline: 'Desenvolvimento, Administração e Gestão de Projetos',
   bio: 'Desenvolvo sites e sistemas sob medida, com foco em automatizar processos e simplificar a rotina de pequenas e médias empresas. Uno experiência em desenvolvimento a uma visão de gestão, entregando soluções que funcionam bem e geram resultado real para o negócio.',

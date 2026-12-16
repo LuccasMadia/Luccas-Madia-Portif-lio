@@ -1,12 +1,12 @@
 .projects {
-  max-width: var(--max-width);
+  max-width: calc(var(--max-width) + 2 * var(--gutter));
   margin: 0 auto;
-  padding: 4rem 1.5rem 0.5rem;
+  padding: var(--section) var(--gutter) calc(var(--section) * 0.6);
 }
 
 .projects__heading {
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 1rem;
@@ -20,8 +20,9 @@
   max-width: none;
   margin: 0.75rem 0 2.5rem;
   color: var(--text-muted);
-  font-size: 0.85rem;
-  line-height: 1.5;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  max-width: 70ch;
 }
 
 .projects__stack {
@@ -79,11 +80,22 @@
 
 .project-card__number {
   display: block;
-  font-family: var(--font-heading);
-  font-size: 2rem;
+  font-family: var(--font-body);
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted);
+  font-size: 0.95rem;
   line-height: 1;
-  color: var(--text);
   margin-bottom: 0.5rem;
+}
+
+.projects-swap .project-card__title {
+  font-size: clamp(1.9rem, 3.2vw, 2.75rem);
+}
+
+.projects-swap__category {
+  margin: 0 0 1.5rem;
+  color: var(--text-muted);
+  font-weight: 600;
 }
 
 .project-card__title {
@@ -219,7 +231,7 @@
   }
 
   .project-card__number {
-    font-size: 2.25rem;
+    font-size: 0.95rem;
   }
 
   .project-card__title {

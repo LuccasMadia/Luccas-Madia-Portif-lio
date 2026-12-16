@@ -7,6 +7,7 @@ const projects = [
     title: 'Projeto A',
     description: 'Descrição A',
     stack: ['React', 'Vite'],
+    category: 'Sistemas',
     liveUrl: 'https://example.com/a',
     codeUrl: 'https://github.com/user/a',
   },
@@ -48,7 +49,7 @@ describe('Projects', () => {
   it('shows the number and title of the project at the front of the stack', () => {
     render(<Projects projects={projects} />);
 
-    expect(screen.getByText('01')).toBeInTheDocument();
+    expect(screen.getByText('1 de 2')).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Projeto A' })).toBeInTheDocument();
     expect(screen.queryByRole('heading', { name: 'Projeto B' })).not.toBeInTheDocument();
   });
@@ -56,8 +57,8 @@ describe('Projects', () => {
   it('renders project details and a "Visitar site" link that opens in a new tab', () => {
     render(<Projects projects={[projects[0]]} />);
 
-    expect(screen.getByText('React')).toBeInTheDocument();
-    expect(screen.getByText('Vite')).toBeInTheDocument();
+    expect(screen.getByText('Sistemas')).toBeInTheDocument();
+    expect(screen.queryByText('React')).not.toBeInTheDocument();
     expect(screen.getByText('Descrição A')).toBeInTheDocument();
 
     const liveLink = screen.getByRole('link', { name: 'Visitar site' });

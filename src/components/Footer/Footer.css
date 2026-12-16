@@ -1,32 +1,37 @@
 .footer {
+  max-width: calc(var(--max-width) + 2 * var(--gutter));
+  margin: 0 auto;
   border-top: 1px solid var(--border);
-  padding: 2rem 1.5rem;
+  padding: 2rem var(--gutter) 2.5rem;
   display: flex;
   flex-wrap: wrap;
-  gap: 1rem;
+  gap: 1rem 2rem;
   align-items: center;
   justify-content: space-between;
   color: var(--text-muted);
-  font-size: 0.85rem;
+  font-size: 0.9rem;
+}
+
+.footer p {
+  margin: 0;
 }
 
 .footer__links {
   display: flex;
-  gap: 1rem;
+  gap: 1.5rem;
+}
+
+.footer__links a {
+  padding: 0.5rem 0;
+  transition: color 0.2s var(--ease-out);
 }
 
 .footer__links a:hover {
   color: var(--accent);
 }
 
-/* espaço para o botão flutuante do WhatsApp não cobrir os links do rodapé */
-.footer {
-  padding-right: 6.5rem;
-}
-
 @media (max-width: 768px) {
   .footer {
-    padding-right: 1.5rem;
     padding-bottom: 6.5rem;
   }
 }

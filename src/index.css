@@ -1,19 +1,93 @@
-@import url('https://fonts.googleapis.com/css2?family=Alice&family=Great+Vibes&family=Inter:wght@400;500;600&display=swap');
+@font-face {
+  font-family: 'Familjen Grotesk';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('./assets/fonts/familjen-grotesk-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF,
+    U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Familjen Grotesk';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('./assets/fonts/familjen-grotesk-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Hanken Grotesk';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('./assets/fonts/hanken-grotesk-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF,
+    U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Hanken Grotesk';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('./assets/fonts/hanken-grotesk-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
 
+/* letra da abertura "Bem-vindo" */
+@font-face {
+  font-family: 'Great Vibes';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('./assets/fonts/great-vibes-400-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF,
+    U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Great Vibes';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('./assets/fonts/great-vibes-400-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/*
+  Mundo: placas de acrílico montadas numa parede escura.
+  As cores da marca continuam as de sempre (fundo #202020, verde-água #2dd4bf).
+*/
 :root {
+  /* parede */
   --bg: #202020;
   --bg-alt: #1a1a1a;
-  --bg-alt-2: #363636;
+  --bg-alt-2: #2a2a2a;
+  /* acrílico */
+  --acrylic-black: #050606;
+  --acrylic-clear: rgba(234, 255, 251, 0.045);
+  --acrylic-edge: rgba(234, 255, 251, 0.14);
+  --acrylic-edge-strong: rgba(234, 255, 251, 0.26);
+  /* tinta */
   --accent: #2dd4bf;
   --accent-dark: #14b8a6;
+  --accent-ink: #04211c;
   --text: #eafffb;
-  --text-muted: #8a9a97;
-  --border: rgba(45, 212, 191, 0.2);
-  --header-bg: rgba(32, 32, 32, 0.75);
-  /* Alice nos títulos (a marca), Inter nos textos, botões e etiquetas */
-  --font-heading: 'Alice', Georgia, serif;
-  --font-body: 'Inter', sans-serif;
-  --max-width: 1120px;
+  --text-muted: #9aaba8;
+  --border: rgba(234, 255, 251, 0.12);
+  --header-bg: rgba(26, 26, 26, 0.94);
+  /* tipo */
+  --font-heading: 'Familjen Grotesk', 'Hanken Grotesk', sans-serif;
+  --font-body: 'Hanken Grotesk', sans-serif;
+  --max-width: 1180px;
+  /* ritmo */
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+  --section: clamp(5rem, 11vw, 9rem);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  /* reflexo que corre pelo acrílico (o JS move estes valores com ponteiro e rolagem) */
+  --sheen-x: 30%;
+  --sheen-y: 0%;
 }
 
 * {
@@ -22,6 +96,13 @@
 
 html {
   scroll-behavior: smooth;
+  scrollbar-color: #3a3f3e var(--bg-alt);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
 
 body {
@@ -29,25 +110,49 @@ body {
   background: var(--bg);
   color: var(--text);
   font-family: var(--font-body);
-  cursor: none;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
-@media (pointer: coarse), (max-width: 768px) {
-  body {
-    cursor: auto;
-  }
+::selection {
+  background: var(--accent);
+  color: var(--accent-ink);
 }
 
-/* a Alice só tem peso regular: sem negrito, para o navegador não inventar um negrito falso */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-alt);
+}
+::-webkit-scrollbar-thumb {
+  background: #3a3f3e;
+  border-radius: 10px;
+  border: 2px solid var(--bg-alt);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
 h1,
 h2,
 h3,
 h4 {
   font-family: var(--font-heading);
-  font-weight: 400;
-  line-height: 1.15;
-  letter-spacing: -0.005em;
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -0.025em;
   margin: 0;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
 }
 
 a {
@@ -55,57 +160,49 @@ a {
   text-decoration: none;
 }
 
-.section-label {
-  color: var(--accent);
-  font-size: 0.75rem;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  margin: 0 0 0.5rem;
-}
-
 .section-title {
-  font-size: clamp(2rem, 4.5vw, 2.9rem);
-  margin-bottom: 2rem;
+  font-size: clamp(2.25rem, 5.5vw, 4.25rem);
+  margin-bottom: 1.25rem;
 }
 
 .btn {
   display: inline-flex;
   align-items: center;
-  padding: 0.75rem 1.5rem;
-  border-radius: 6px;
-  font-size: 0.9rem;
-  font-weight: 600;
-  transition: all 0.2s ease;
+  gap: 0.6rem;
+  min-height: 48px;
+  padding: 0.8rem 1.4rem;
+  border-radius: 999px;
+  font-family: var(--font-body);
+  font-size: 0.98rem;
+  font-weight: 650;
+  transition: background 0.25s var(--ease-out), color 0.25s var(--ease-out), border-color 0.25s var(--ease-out),
+    transform 0.25s var(--ease-out);
 }
 
 button.btn {
   background: none;
-  font-family: inherit;
+  border: none;
   cursor: pointer;
+  color: inherit;
 }
 
-.btn--primary {
-  background: var(--accent);
-  color: #04211c;
-}
-.btn--primary:hover {
-  background: var(--accent-dark);
-}
-/* `button.btn` zera o fundo; o botão primário precisa reafirmar o dele */
+.btn--primary,
 button.btn.btn--primary {
   background: var(--accent);
-  border: none;
+  color: var(--accent-ink);
 }
+.btn--primary:hover,
 button.btn.btn--primary:hover {
-  background: var(--accent-dark);
+  background: #5ee6d3;
 }
 
 .btn--outline {
-  border: 1px solid var(--accent);
-  color: var(--accent);
+  border: 1px solid var(--acrylic-edge-strong);
+  color: var(--text);
 }
 .btn--outline:hover {
-  background: rgba(45, 212, 191, 0.1);
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
 .btn--ghost {
@@ -113,4 +210,102 @@ button.btn.btn--primary:hover {
 }
 .btn--ghost:hover {
   color: var(--text);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- material: chapa de acrílico ---------- */
+.acrylic {
+  position: relative;
+  border-radius: 22px;
+  isolation: isolate;
+}
+
+.acrylic--black {
+  background: linear-gradient(160deg, #0d0f0f 0%, var(--acrylic-black) 55%, #000 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.06),
+    0 14px 18px -8px rgba(0, 0, 0, 0.75);
+}
+
+.acrylic--clear {
+  background: linear-gradient(160deg, rgba(234, 255, 251, 0.075), rgba(234, 255, 251, 0.025));
+  box-shadow:
+    inset 0 0 0 1px rgba(234, 255, 251, 0.24),
+    inset 1px 1px 0 rgba(255, 255, 255, 0.28),
+    0 14px 18px -10px rgba(0, 0, 0, 0.7);
+}
+
+/* espessura: a borda da chapa aparece por baixo, como acrílico de 6 mm afastado da parede */
+.acrylic::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  transform: translateY(5px);
+  z-index: -1;
+  pointer-events: none;
+}
+.acrylic--black::before {
+  background: linear-gradient(180deg, #3a3f3e, #0e1010);
+}
+.acrylic--clear::before {
+  background: linear-gradient(180deg, rgba(234, 255, 251, 0.16), rgba(234, 255, 251, 0.04));
+}
+
+/* reflexo: uma faixa de luz que atravessa a chapa */
+.acrylic::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 2;
+  background: linear-gradient(
+    112deg,
+    transparent calc(var(--sheen-x) - 18%),
+    rgba(255, 255, 255, 0.07) calc(var(--sheen-x) - 6%),
+    rgba(255, 255, 255, 0.13) var(--sheen-x),
+    rgba(255, 255, 255, 0.04) calc(var(--sheen-x) + 7%),
+    transparent calc(var(--sheen-x) + 20%)
+  );
+  mix-blend-mode: screen;
+}
+
+/* afastadores de inox nos cantos */
+.standoff {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #9aa2a3;
+  box-shadow:
+    inset 0 0 0 1px #c9cfd0,
+    2px 3px 3px rgba(0, 0, 0, 0.5);
+  z-index: 3;
+}
+.standoff--tl { top: 16px; left: 16px; }
+.standoff--tr { top: 16px; right: 16px; }
+.standoff--bl { bottom: 16px; left: 16px; }
+.standoff--br { bottom: 16px; right: 16px; }
+
+/* estrelas da nota do Google: ícones desenhados */
+.stars {
+  display: inline-flex;
+  gap: 2px;
+  color: #fbbf24;
+  font-size: 0.95em;
+  vertical-align: -0.1em;
 }

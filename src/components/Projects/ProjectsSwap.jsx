@@ -32,14 +32,10 @@ export function ProjectsSwap({ projects }) {
             exit={{ opacity: 0, y: -12 }}
             transition={{ duration: 0.3 }}
           >
-            <span className="project-card__number">{String(front + 1).padStart(2, '0')}</span>
+            <span className="project-card__number">{`${front + 1} de ${projects.length}`}</span>
             <h3 className="project-card__title">{project.title}</h3>
             <p className="projects-swap__description">{project.description}</p>
-            <ul className="project-card__stack">
-              {project.stack.map((tech) => (
-                <li key={tech}>{tech}</li>
-              ))}
-            </ul>
+            {project.category && <p className="projects-swap__category">{project.category}</p>}
             <div className="project-card__actions">
               {hasGallery(project) && (
                 <button type="button" className="btn btn--primary" onClick={() => setCaseStudyProject(project)}>

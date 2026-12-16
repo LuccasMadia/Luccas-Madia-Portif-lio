@@ -1,0 +1,122 @@
+.process {
+  padding: 0 var(--gutter) var(--section);
+}
+
+.process__inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+}
+
+.process__title {
+  max-width: 20ch;
+  margin-bottom: clamp(2.5rem, 5vw, 3.5rem);
+}
+
+.process__rail {
+  position: relative;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1.75rem;
+}
+
+/* o trilho de inox que liga as paradas */
+.process__rail::before {
+  content: '';
+  position: absolute;
+  top: 8px;
+  left: 9px;
+  right: 9px;
+  height: 3px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #d9dddd, #6b7273 60%, #3d4243);
+  box-shadow: 0 3px 4px rgba(0, 0, 0, 0.5);
+}
+
+.process__stop {
+  position: relative;
+  z-index: 1; /* pinos por cima do verde que enche o trilho */
+  padding-top: 2.25rem;
+}
+
+.process__pin {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  background: #9aa2a3;
+  box-shadow: inset 0 0 0 1px #c9cfd0, 2px 3px 3px rgba(0, 0, 0, 0.5);
+}
+
+/* a primeira parada é a que o visitante faz: a única em verde-água */
+.process__stop:first-child .process__pin,
+.process__stop.is-lit .process__pin {
+  background: var(--accent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 55%, #fff), 2px 3px 3px rgba(0, 0, 0, 0.5);
+}
+
+.process__pin {
+  transition: background-color 0.3s var(--ease-out), box-shadow 0.3s var(--ease-out);
+}
+
+/* o verde-água que enche o trilho conforme a rolagem (só com animação ligada) */
+.process__rail::after {
+  content: '';
+  position: absolute;
+  top: 8px;
+  left: 9px;
+  right: 9px;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--accent);
+  transform-origin: left center;
+  transform: scaleX(var(--rail-progress, 0));
+  pointer-events: none;
+}
+
+.process__name {
+  font-size: 1.3rem;
+  letter-spacing: -0.02em;
+}
+
+.process__text {
+  margin: 0.5rem 0 0;
+  color: var(--text-muted);
+  font-size: 0.98rem;
+  line-height: 1.5;
+}
+
+@media (max-width: 900px) {
+  .process__rail {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .process__rail::after {
+    top: 9px;
+    bottom: 9px;
+    left: 8px;
+    right: auto;
+    width: 3px;
+    height: auto;
+    transform-origin: center top;
+    transform: scaleY(var(--rail-progress, 0));
+  }
+  .process__rail::before {
+    top: 9px;
+    bottom: 9px;
+    left: 8px;
+    right: auto;
+    width: 3px;
+    height: auto;
+  }
+  .process__stop {
+    padding: 0 0 2rem 2.75rem;
+  }
+  .process__stop:last-child {
+    padding-bottom: 0;
+  }
+}

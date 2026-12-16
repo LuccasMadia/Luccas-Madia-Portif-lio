@@ -1,6 +1,5 @@
 import { useMemo, useState } from 'react';
 import { Footer } from '../components/Footer/Footer';
-import { CustomCursor } from '../components/CustomCursor/CustomCursor';
 import { WhatsAppButton } from '../components/WhatsAppButton/WhatsAppButton';
 import { ProjectsFilterBar } from '../components/Projects/ProjectsFilterBar';
 import { ProjectsGrid } from '../components/Projects/ProjectsGrid';
@@ -54,7 +53,6 @@ export function ProjectsPage() {
 
   return (
     <>
-      <CustomCursor />
       <main>
         <section className="projects projects-page">
           <a href="/" className="projects-page__back">
@@ -62,7 +60,6 @@ export function ProjectsPage() {
           </a>
           <div className="projects__heading">
             <div>
-              <p className="section-label">Portfólio</p>
               <h1 className="section-title">Todos os projetos</h1>
             </div>
           </div>

@@ -1,0 +1,115 @@
+import { useLayoutEffect, useRef } from 'react';
+import { FiArrowUpRight } from 'react-icons/fi';
+import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import logoMark from '../../assets/brand/logo-mark.png';
+import { Standoffs } from '../Acrylic/Acrylic';
+import { NfcMark } from '../Acrylic/NfcMark';
+import { formatRating, shouldShowReviews } from '../Clients/clientsData';
+import { Stars } from '../Stars/Stars';
+import { scrollToSection } from '../../utils/scrollToSection';
+import './HeroPlaque.css';
+
+gsap.registerPlugin(ScrollTrigger);
+
+// Primeira dobra: a placa de acrílico preto (que funciona: o círculo NFC chama no WhatsApp)
+// e, sobreposta, a placa incolor com o diretório de serviços.
+export function HeroPlaque({ about, services, reviews, whatsapp, ready = true }) {
+  const showRating = shouldShowReviews(reviews);
+  const sectionRef = useRef(null);
+
+  // ao rolar, as placas se abrem como portas: a preta vai pra esquerda e a incolor pra direita.
+  // Segue a rolagem (voltando, elas fecham); quem reduz animações vê tudo parado.
+  useLayoutEffect(() => {
+    const section = sectionRef.current;
+    const mm = gsap.matchMedia();
+    mm.add('(prefers-reduced-motion: no-preference)', () => {
+      gsap.fromTo(
+        section,
+        { '--hero-open': 0 },
+        {
+          '--hero-open': 1,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: section,
+            start: 'top top', // abrem durante toda a saída da hero, junto com a rolagem
+            end: 'bottom top',
+            scrub: 0.6,
+          },
+        },
+      );
+    });
+    return () => mm.revert();
+  }, []);
+
+  const goTo = (event, id) => {
+    event.preventDefault();
+    scrollToSection(id);
+  };
+
+  return (
+    <section ref={sectionRef} id="sobre" className={`hero-plaque${ready ? ' hero-plaque--ready' : ''}`}>
+      <div className="hero-plaque__wall">
+        <article className="hero-plaque__main acrylic acrylic--black">
+          <Standoffs />
+          <header className="hero-plaque__brand">
+            <img src={logoMark} alt="" className="hero-plaque__logo" />
+            <span>{about.company}</span>
+          </header>
+
+          <h1 className="hero-plaque__title">Seu negócio encontrado e lembrado.</h1>
+          <p className="hero-plaque__lead">{about.heroDescription}</p>
+
+          <div className="hero-plaque__actions">
+            <a
+              className="hero-plaque__tap"
+              href={whatsapp}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Chamar a Madia no WhatsApp"
+            >
+              <span className="hero-plaque__tap-ring" aria-hidden="true">
+                <NfcMark className="hero-plaque__tap-icon" />
+              </span>
+              <span className="hero-plaque__tap-text">
+                <strong>Toque para chamar</strong>
+                <span>no WhatsApp</span>
+              </span>
+            </a>
+            <a href="#projetos" className="btn btn--outline" onClick={(event) => goTo(event, 'projetos')}>
+              Ver projetos
+            </a>
+          </div>
+        </article>
+
+        <aside className="hero-plaque__directory acrylic acrylic--clear" aria-label="O que a Madia faz">
+          <Standoffs />
+          <p className="hero-plaque__directory-title">O que eu faço</p>
+          <ul>
+            {services.map((service) => (
+              <li key={service.id}>
+                <a href={`#servico-${service.id}`} onClick={(event) => goTo(event, `servico-${service.id}`)}>
+                  <span>{service.title}</span>
+                  <FiArrowUpRight aria-hidden="true" />
+                </a>
+              </li>
+            ))}
+          </ul>
+          {showRating && (
+            <a
+              className="hero-plaque__rating"
+              href={reviews.profileUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Nota ${formatRating(reviews.rating)} de 5 no Google, ${reviews.total} avaliações`}
+            >
+              <strong>{formatRating(reviews.rating)}</strong>
+              <Stars rating={reviews.rating} className="hero-plaque__stars" />
+              <span>{reviews.total} avaliações no Google</span>
+            </a>
+          )}
+        </aside>
+      </div>
+    </section>
+  );
+}

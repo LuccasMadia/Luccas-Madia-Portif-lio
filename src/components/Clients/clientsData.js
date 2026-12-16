@@ -17,11 +17,6 @@ const ratingFormat = new Intl.NumberFormat('pt-BR', {
 
 export const formatRating = (rating) => ratingFormat.format(rating);
 
-export const renderStars = (rating) => {
-  const full = Math.max(0, Math.min(5, Math.round(rating)));
-  return '★'.repeat(full) + '☆'.repeat(5 - full);
-};
-
 const monthYearFormat = new Intl.DateTimeFormat('pt-BR', { month: 'long', year: 'numeric' });
 
 // 'YYYY-MM' montado no fuso local: new Date('2026-11') seria meia-noite UTC

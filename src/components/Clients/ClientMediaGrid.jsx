@@ -43,11 +43,11 @@ function VideoThumb({ item }) {
 export function ClientMediaGrid({ media }) {
   return (
     <ul className="client-media" aria-label="Fotos e depoimentos">
-      {media.map((item) => {
+      {media.map((item, index) => {
         const isVideo = item.type === 'video';
         const tag = isVideo ? ['Depoimento', item.duration].filter(Boolean).join(' · ') : 'Foto';
         return (
-          <li key={item.id} className="client-media__card">
+          <li key={item.id} className="client-media__card" data-assemble data-assemble-delay={(index % 4) * 0.08}>
             <div className="client-media__thumb">
               {isVideo ? (
                 <VideoThumb item={item} />

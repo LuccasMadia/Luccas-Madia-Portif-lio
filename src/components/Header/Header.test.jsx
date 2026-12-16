@@ -47,4 +47,14 @@ describe('Header', () => {
     fireEvent.click(screen.getByRole('link', { name: 'Projetos' }));
     expect(toggle).toHaveAttribute('aria-expanded', 'false');
   });
+
+  it('shows a WhatsApp call in the header when a number is given', () => {
+    render(<Header name="Luccas Madia" whatsapp="https://wa.me/5500000000000" />);
+    expect(screen.getByRole('link', { name: 'WhatsApp' })).toHaveAttribute('href', 'https://wa.me/5500000000000');
+  });
+
+  it('leaves the WhatsApp call out without a number', () => {
+    render(<Header name="Luccas Madia" />);
+    expect(screen.queryByRole('link', { name: 'WhatsApp' })).toBeNull();
+  });
 });

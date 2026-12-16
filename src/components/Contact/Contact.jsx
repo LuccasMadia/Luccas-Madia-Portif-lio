@@ -1,37 +1,45 @@
-import { FaWhatsapp, FaLinkedin, FaGithub, FaInstagram } from 'react-icons/fa';
-import { AnimatedSection } from '../AnimatedSection/AnimatedSection';
+import { FaLinkedin, FaGithub, FaInstagram } from 'react-icons/fa';
+import { Standoffs } from '../Acrylic/Acrylic';
+import { NfcMark } from '../Acrylic/NfcMark';
 import './Contact.css';
 
 const CHANNELS = [
+  { key: 'instagram', label: 'Instagram', Icon: FaInstagram },
   { key: 'linkedin', label: 'LinkedIn', Icon: FaLinkedin },
   { key: 'github', label: 'GitHub', Icon: FaGithub },
-  { key: 'instagram', label: 'Instagram', Icon: FaInstagram },
 ];
 
+// A placa final: repete o toque do começo e reúne os outros canais.
 export function Contact({ socials }) {
   return (
-    <AnimatedSection id="contato" className="contact">
-      <div className="contact__cta">
-        <p className="section-label">Vamos conversar</p>
-        <h2 className="section-title">Vamos transformar sua ideia em realidade</h2>
-        <p className="contact__cta-text">
-          Me chama no WhatsApp e vamos tirar sua ideia do papel e tranforma-la em um projeto real, que gera resultado de verdade!
-        </p>
-        <a href={socials.whatsapp} target="_blank" rel="noopener noreferrer" className="btn btn--primary">
-          <FaWhatsapp aria-hidden="true" />
-          Chamar no WhatsApp
-        </a>
-      </div>
+    <section id="contato" className="contact">
+      <div className="contact__plaque acrylic acrylic--black" data-assemble>
+        <Standoffs />
+        <div className="contact__main">
+          <h2 className="section-title contact__title">Vamos conversar sobre o seu negócio</h2>
+          <p className="contact__text">
+            Conta o que você precisa. A resposta vem com o próximo passo e, se fizer sentido, uma proposta de escopo.
+          </p>
+        </div>
 
-      <p className="contact__subheading">Conheça minhas redes</p>
-      <div className="contact__grid">
-        {CHANNELS.map(({ key, label, Icon }) => (
-          <a key={key} href={socials[key]} target="_blank" rel="noopener noreferrer" className="contact__card">
-            <Icon aria-hidden="true" />
-            <span>{label}</span>
-          </a>
-        ))}
+        <a className="contact__tap" href={socials.whatsapp} target="_blank" rel="noopener noreferrer">
+          <span className="contact__tap-ring" aria-hidden="true">
+            <NfcMark className="contact__tap-icon" />
+          </span>
+          <span>Chamar no WhatsApp</span>
+        </a>
+
+        <ul className="contact__channels" aria-label="Outros canais">
+          {CHANNELS.filter(({ key }) => socials[key]).map(({ key, label, Icon }) => (
+            <li key={key}>
+              <a href={socials[key]} target="_blank" rel="noopener noreferrer">
+                <Icon aria-hidden="true" />
+                <span>{label}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
-    </AnimatedSection>
+    </section>
   );
 }

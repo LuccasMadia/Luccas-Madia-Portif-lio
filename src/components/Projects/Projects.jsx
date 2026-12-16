@@ -8,21 +8,20 @@ export function Projects({ projects }) {
 
   return (
     <section id="projetos" className="projects">
-      <div className="projects__heading">
+      <div className="projects__heading" data-reveal>
         <div>
-          <p className="section-label">Portfólio</p>
           <h2 className="section-title">Projetos</h2>
         </div>
         <a href="/projetos" className="btn btn--outline">
           Ver mais projetos
         </a>
       </div>
-      <p className="projects__note">
+      <ProjectsSwap projects={previewProjects} />
+      <p className="projects__note" data-reveal>
         Alguns projetos não estão listados aqui por serem sistemas internos de empresas (como controle de
         agendamento de exames, controle de férias, entre outros) que lidam com informações sensíveis e por isso
         não podem ser exibidos publicamente.
       </p>
-      <ProjectsSwap projects={previewProjects} />
     </section>
   );
 }

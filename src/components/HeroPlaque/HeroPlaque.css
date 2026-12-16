@@ -1,0 +1,287 @@
+.hero-plaque {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  padding: calc(68px + 2vh) var(--gutter) 4vh;
+  overflow: hidden;
+  /* parede: luz de cima, mais clara no centro */
+  background:
+    radial-gradient(70% 60% at 42% 18%, #2c2f2e 0%, transparent 70%),
+    linear-gradient(180deg, #232323 0%, var(--bg) 60%, #1c1c1c 100%);
+}
+
+.hero-plaque__wall {
+  position: relative;
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  align-items: center;
+  perspective: 1600px;
+}
+
+/* ---------- placa preta ---------- */
+.hero-plaque__main {
+  grid-column: 1 / 2;
+  grid-row: 1;
+  padding: clamp(2.25rem, 6vh, 4.25rem) clamp(2rem, 5vw, 4.5rem);
+  transform: rotateY(5deg) rotateX(1deg);
+  transform-origin: left center;
+}
+
+.hero-plaque__brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--text-muted);
+}
+
+.hero-plaque__logo {
+  width: 42px;
+  height: auto;
+}
+
+.hero-plaque__title {
+  margin-top: clamp(1.25rem, 3.5vh, 2.75rem);
+  font-size: clamp(2.6rem, min(6.4vw, 9.2vh), 5.6rem);
+  line-height: 0.96;
+  letter-spacing: -0.035em;
+  max-width: 11ch;
+  /* gravação jateada: branco-gelo com um leve brilho na aresta de cima */
+  color: rgba(234, 255, 251, 0.92);
+}
+
+.hero-plaque__lead {
+  margin: 1.4rem 0 0;
+  max-width: 40ch;
+  font-size: clamp(1.05rem, 1.6vw, 1.2rem);
+  color: var(--text-muted);
+}
+
+.hero-plaque__actions {
+  margin-top: clamp(1.5rem, 4vh, 2.75rem);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.25rem 1.75rem;
+}
+
+/* o círculo NFC: a ação principal */
+.hero-plaque__tap {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  color: var(--text);
+}
+
+.hero-plaque__tap-ring {
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--accent-ink);
+  transition: transform 0.35s var(--ease-out), background 0.25s var(--ease-out);
+}
+
+/* ondas de aproximação: traços, não brilho */
+.hero-plaque__tap-ring::before,
+.hero-plaque__tap-ring::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: 50%;
+  border: 1.5px solid var(--accent);
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-plaque--ready .hero-plaque__tap-ring::before,
+  .hero-plaque--ready .hero-plaque__tap-ring::after {
+    animation: hero-wave 2.8s var(--ease-out) infinite;
+  }
+  .hero-plaque--ready .hero-plaque__tap-ring::after {
+    animation-delay: 1.4s;
+  }
+}
+
+@keyframes hero-wave {
+  0% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1.7);
+    opacity: 0;
+  }
+}
+
+.hero-plaque__tap-icon {
+  width: 38px;
+  height: 38px;
+}
+
+.hero-plaque__tap:hover .hero-plaque__tap-ring {
+  transform: scale(1.06);
+  background: #5ee6d3;
+}
+
+.hero-plaque__tap-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+
+.hero-plaque__tap-text strong {
+  font-family: var(--font-heading);
+  font-size: 1.3rem;
+  font-weight: 600;
+}
+
+.hero-plaque__tap-text span {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* ---------- placa incolor (diretório) ---------- */
+.hero-plaque__directory {
+  grid-column: 2 / 3;
+  grid-row: 1;
+  z-index: 4;
+  margin-left: -14%;
+  margin-top: 24%;
+  padding: 2.4rem 2rem 1.75rem;
+  transform: rotateY(-4deg);
+}
+
+.hero-plaque__directory-title {
+  margin: 0 0 0.6rem;
+  font-family: var(--font-heading);
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.hero-plaque__directory ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.hero-plaque__directory li a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  min-height: 48px;
+  border-bottom: 1px solid var(--border);
+  font-weight: 550;
+  transition: color 0.2s var(--ease-out), padding 0.3s var(--ease-out);
+}
+
+.hero-plaque__directory li a svg {
+  color: var(--text-muted);
+  transition: color 0.2s, transform 0.3s var(--ease-out);
+}
+
+.hero-plaque__directory li a:hover {
+  color: var(--accent);
+  padding-left: 4px;
+}
+.hero-plaque__directory li a:hover svg {
+  color: var(--accent);
+  transform: translate(2px, -2px);
+}
+
+.hero-plaque__rating {
+  margin-top: 1.2rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.3rem 0.6rem;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.hero-plaque__rating strong {
+  font-family: var(--font-heading);
+  font-size: 1.9rem;
+  font-weight: 600;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.hero-plaque__stars {
+  align-self: center;
+}
+
+/* ---------- rolagem: as placas se abrem, cada uma pra um lado (--hero-open vai de 0 a 1 com o GSAP) ---------- */
+/* translate é separado do transform da entrada, então um não atrapalha o outro */
+.hero-plaque__main {
+  translate: calc(var(--hero-open, 0) * -60vw) 0;
+}
+.hero-plaque__directory {
+  translate: calc(var(--hero-open, 0) * 60vw) 0;
+}
+
+/* ---------- entrada (só depois da abertura) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-plaque__main,
+  .hero-plaque__directory {
+    transition: transform 1.2s var(--ease-out), opacity 1s var(--ease-out), filter 1.2s var(--ease-out);
+  }
+  .hero-plaque:not(.hero-plaque--ready) .hero-plaque__main {
+    opacity: 0;
+    filter: blur(6px);
+    transform: rotateY(18deg) translateX(-30px);
+  }
+  .hero-plaque:not(.hero-plaque--ready) .hero-plaque__directory {
+    opacity: 0;
+    transform: rotateY(-16deg) translateX(40px);
+  }
+  .hero-plaque--ready .hero-plaque__directory {
+    transition-delay: 0.18s;
+  }
+}
+
+/* ---------- celular e tablet ---------- */
+@media (max-width: 900px) {
+  .hero-plaque {
+    align-items: flex-start;
+    padding-top: calc(72px + 1.25rem);
+  }
+  .hero-plaque__wall {
+    grid-template-columns: 1fr;
+    perspective: none;
+  }
+  .hero-plaque__main,
+  .hero-plaque--ready .hero-plaque__main {
+    transform: none;
+    padding: 2.6rem 1.6rem 2.2rem;
+    border-radius: 18px;
+  }
+  .hero-plaque__directory,
+  .hero-plaque--ready .hero-plaque__directory {
+    grid-column: 1;
+    grid-row: 2;
+    margin: -1.25rem 0.75rem 0 1.25rem;
+    transform: none;
+    padding: 2.2rem 1.4rem 1.4rem;
+    border-radius: 16px;
+  }
+  .hero-plaque__title {
+    font-size: clamp(2.4rem, 11vw, 3.4rem);
+  }
+  .hero-plaque__tap-ring {
+    width: 72px;
+    height: 72px;
+  }
+}

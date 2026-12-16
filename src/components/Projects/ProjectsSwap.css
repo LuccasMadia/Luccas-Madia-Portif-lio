@@ -12,9 +12,10 @@
 
 .projects-swap__description {
   color: var(--text-muted);
-  font-size: 0.95rem;
+  font-size: 1.05rem;
   line-height: 1.6;
   margin: 0 0 1.25rem;
+  max-width: 46ch;
 }
 
 .projects-swap__hint {

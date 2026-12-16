@@ -4,7 +4,6 @@ import {
   shouldShowMedia,
   hasClientsContent,
   formatRating,
-  renderStars,
   formatMonthYear,
 } from './clientsData';
 
@@ -34,12 +33,6 @@ describe('clientsData', () => {
   it('formats the rating with a decimal comma', () => {
     expect(formatRating(5)).toBe('5,0');
     expect(formatRating(4.7)).toBe('4,7');
-  });
-
-  it('renders rounded stars out of five', () => {
-    expect(renderStars(5)).toBe('★★★★★');
-    expect(renderStars(4.7)).toBe('★★★★★');
-    expect(renderStars(4.2)).toBe('★★★★☆');
   });
 
   it('formats YYYY-MM as month and year in Portuguese regardless of timezone', () => {

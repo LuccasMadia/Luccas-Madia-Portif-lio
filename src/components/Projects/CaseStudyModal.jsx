@@ -39,7 +39,6 @@ export function CaseStudyModal({ project, onClose }) {
               ×
             </button>
 
-            <p className="section-label">Projeto</p>
             <h3 className="case-study-modal__title">{project.title}</h3>
 
             {project.caseStudy ? (
