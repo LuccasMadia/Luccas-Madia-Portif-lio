@@ -1,36 +1,31 @@
 import { useEffect, useState } from 'react';
 import './WelcomeIntro.css';
+import logoMark from '../../assets/brand/logo-mark.png';
 
-const SEEN_KEY = 'madia.introSeen';
 const WRITE_MS = 2800;
-const HOLD_MS = 350;
+const BRAND_DELAY_MS = 2300; // a marca entra quando o "Bem-vindo" está quase terminando
+const BRAND_MS = 900;
+const HOLD_MS = 1100;
 const FADE_MS = 700;
 const FONT_WAIT_MS = 1500;
 
-function alreadySeen() {
-  try {
-    return sessionStorage.getItem(SEEN_KEY) === '1';
-  } catch {
-    return false;
-  }
-}
+// Vale só para este carregamento: recarregar a página zera e a abertura volta;
+// navegar entre Home e /projetos não repete.
+let seenThisLoad = false;
 
-function markSeen() {
-  try {
-    sessionStorage.setItem(SEEN_KEY, '1');
-  } catch {
-    // sem sessionStorage (navegação privada etc.): a abertura volta na próxima carga
-  }
+export function resetIntroForTests() {
+  seenThisLoad = false;
 }
 
 function prefersReducedMotion() {
   return typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
 
-// Tela de abertura: "Bem-vindo" escrito à mão no centro; depois some de vez e libera o site.
-// Aparece uma vez por visita (sessionStorage), um clique pula e quem reduz animações não vê.
+// Tela de abertura: "Bem-vindo" escrito à mão no centro e, logo abaixo, o logo com "à Madia Consultoria";
+// depois some de vez e libera o site.
+// Aparece a cada carregamento da página, um clique pula e quem reduz animações não vê.
 export function shouldShowIntro() {
-  return !alreadySeen() && !prefersReducedMotion();
+  return !seenThisLoad && !prefersReducedMotion();
 }
 
 // onLeave: a abertura começou a sumir (o site já pode entrar por baixo); onDone: sumiu de vez.
@@ -39,7 +34,7 @@ export function WelcomeIntro({ onLeave, onDone }) {
   const [leaving, setLeaving] = useState(false);
 
   useEffect(() => {
-    markSeen();
+    seenThisLoad = true;
     document.body.style.overflow = 'hidden';
     // só começa a escrever com a Great Vibes carregada, senão a palavra aparece em outra letra
     let active = true;
@@ -55,7 +50,7 @@ export function WelcomeIntro({ onLeave, onDone }) {
 
   useEffect(() => {
     if (!writing) return undefined;
-    const leaveTimer = setTimeout(() => setLeaving(true), WRITE_MS + HOLD_MS);
+    const leaveTimer = setTimeout(() => setLeaving(true), BRAND_DELAY_MS + BRAND_MS + HOLD_MS);
     return () => clearTimeout(leaveTimer);
   }, [writing]);
 
@@ -69,7 +64,12 @@ export function WelcomeIntro({ onLeave, onDone }) {
   return (
     <div
       className={`welcome-intro${writing ? ' welcome-intro--writing' : ''}${leaving ? ' welcome-intro--leaving' : ''}`}
-      style={{ '--write-ms': `${WRITE_MS}ms`, '--fade-ms': `${FADE_MS}ms` }}
+      style={{
+        '--write-ms': `${WRITE_MS}ms`,
+        '--fade-ms': `${FADE_MS}ms`,
+        '--brand-delay': `${BRAND_DELAY_MS}ms`,
+        '--brand-ms': `${BRAND_MS}ms`,
+      }}
       role="presentation"
       onClick={() => setLeaving(true)}
     >
@@ -94,6 +94,13 @@ export function WelcomeIntro({ onLeave, onDone }) {
           Bem-vindo
         </text>
       </svg>
+
+      <div className="welcome-intro__brand" aria-label="à Madia Consultoria">
+        <img className="welcome-intro__logo" src={logoMark} alt="" />
+        <span className="welcome-intro__name">
+          <span className="welcome-intro__a">à</span> Madia Consultoria
+        </span>
+      </div>
     </div>
   );
 }

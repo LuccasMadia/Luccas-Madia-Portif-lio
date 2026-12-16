@@ -1,9 +1,10 @@
 import { act, fireEvent, render, screen } from '@testing-library/react';
-import { WelcomeIntro, shouldShowIntro } from './WelcomeIntro';
+import { WelcomeIntro, shouldShowIntro, resetIntroForTests } from './WelcomeIntro';
 
 describe('WelcomeIntro', () => {
   beforeEach(() => {
     sessionStorage.clear();
+    resetIntroForTests();
     vi.useFakeTimers();
   });
 
@@ -12,16 +13,19 @@ describe('WelcomeIntro', () => {
     document.body.style.overflow = '';
   });
 
-  it('writes "Bem-vindo", then fades out and finishes on its own', () => {
+  it('writes "Bem-vindo" with the Madia Consultoria brand, then fades out and finishes on its own', () => {
     const onLeave = vi.fn();
     const onDone = vi.fn();
     render(<WelcomeIntro onLeave={onLeave} onDone={onDone} />);
 
     expect(screen.getByRole('img', { name: 'Bem-vindo' })).toBeInTheDocument();
+    expect(screen.getByLabelText('à Madia Consultoria')).toBeInTheDocument();
     expect(document.body.style.overflow).toBe('hidden');
 
     act(() => vi.advanceTimersByTime(1500)); // espera a fonte (jsdom não carrega fontes)
-    act(() => vi.advanceTimersByTime(2800 + 350));
+    act(() => vi.advanceTimersByTime(4299));
+    expect(onLeave).not.toHaveBeenCalled();
+    act(() => vi.advanceTimersByTime(1)); // 2300 + 900 + 1100: escreve, a marca entra e fica um pouco
     expect(onLeave).toHaveBeenCalledTimes(1);
     expect(onDone).not.toHaveBeenCalled();
 
@@ -39,8 +43,12 @@ describe('WelcomeIntro', () => {
     expect(onDone).toHaveBeenCalledTimes(1);
   });
 
-  it('shows only once per visit', () => {
+  it('shows again on every page load, even after being seen', () => {
+    sessionStorage.setItem('madia.introSeen', '1'); // visita antiga ainda marcada
     expect(shouldShowIntro()).toBe(true);
+  });
+
+  it('does not replay when navigating inside the site in the same load', () => {
     render(<WelcomeIntro onDone={() => {}} />);
     expect(shouldShowIntro()).toBe(false);
   });
