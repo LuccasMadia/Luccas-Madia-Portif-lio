@@ -215,11 +215,6 @@
   margin-top: 1.75rem;
 }
 
-.project-plaque__actions .project-card__code-link {
-  width: 48px;
-  height: 48px;
-}
-
 /* ---------- fechamento: leva ao formulário da home ---------- */
 .projects-page__next {
   display: flex;

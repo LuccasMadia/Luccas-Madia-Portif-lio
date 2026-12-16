@@ -40,9 +40,6 @@ describe('content data', () => {
         title: expect.any(String),
         description: expect.any(String),
       });
-      if (project.codeUrl !== undefined) {
-        expect(project.codeUrl).toEqual(expect.any(String));
-      }
       expect(Array.isArray(project.stack)).toBe(true);
       expect(project.stack.length).toBeGreaterThan(0);
     });

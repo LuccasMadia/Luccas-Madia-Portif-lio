@@ -1,4 +1,3 @@
-import { FaGithub } from 'react-icons/fa';
 import { FiArrowUpRight } from 'react-icons/fi';
 import { ProjectImageCard } from './ProjectImageCard';
 
@@ -86,17 +85,6 @@ export function ProjectPlaque({ project, index, onOpenCaseStudy }) {
             >
               Visitar site
               <FiArrowUpRight aria-hidden="true" />
-            </a>
-          )}
-          {project.codeUrl && (
-            <a
-              href={project.codeUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`Ver código de ${project.title} no GitHub`}
-              className="project-card__code-link"
-            >
-              <FaGithub aria-hidden="true" />
             </a>
           )}
         </div>

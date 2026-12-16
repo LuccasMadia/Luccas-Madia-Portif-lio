@@ -94,7 +94,6 @@ export const projects = [
     status: 'Em funcionamento',
     video: canecasDemo,
     cover: canecasInicio,
-    codeUrl: 'https://github.com/seu-usuario/canecas-da-dri',
   },
   {
     id: 'proj-2',
@@ -105,7 +104,6 @@ export const projects = [
     stack: ['Next.js', 'Banco de Dados'],
     status: 'Em desenvolvimento',
     liveUrl: 'https://rango-do-bicho-site.vercel.app/',
-    codeUrl: 'https://github.com/LuccasMadia/Rango-do-bicho-site.git',
     images: [
       rangoHero,
       rangoProdutos,
@@ -131,7 +129,6 @@ export const projects = [
     stack: ['Next.js', 'Geração de imagens com IA'],
     status: 'Em desenvolvimento',
     liveUrl: 'https://popy-ladinpage.vercel.app/',
-    codeUrl: 'https://github.com/LuccasMadia/Popy-Ladinpage.git',
     images: [popyHero, popy01, popy02, popy03, popy04, popy05],
   },
   {
@@ -145,7 +142,6 @@ export const projects = [
     video: pingouDemo,
     poster: pingouPoster,
     liveUrl: 'https://www.luccasmadia.com.br/',
-    codeUrl: 'https://github.com/LuccasMadia/pingou-sorvetria-landingpage.git',
   },
 ];
 
