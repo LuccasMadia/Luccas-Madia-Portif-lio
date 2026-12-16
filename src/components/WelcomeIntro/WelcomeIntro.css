@@ -39,33 +39,7 @@
   stroke-width: 30;
   stroke-linecap: round;
   stroke-linejoin: round;
-  stroke-dasharray: 620;
-  stroke-dashoffset: 620;
-}
-
-.welcome-intro__sweep {
-  transform: translateX(-100%);
-}
-
-/* a caneta anda um pouco à frente da varredura: assim o contorno longo do "B" não revela pedaços soltos */
-.welcome-intro--writing .welcome-intro__pen {
-  animation: welcome-intro-pen calc(var(--write-ms) * 0.8) cubic-bezier(0.45, 0.05, 0.35, 1) forwards;
-}
-
-.welcome-intro--writing .welcome-intro__sweep {
-  animation: welcome-intro-sweep var(--write-ms) cubic-bezier(0.45, 0.05, 0.35, 1) forwards;
-}
-
-@keyframes welcome-intro-pen {
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-
-@keyframes welcome-intro-sweep {
-  to {
-    transform: translateX(0);
-  }
+  /* tamanho do traço e o avanço da caneta ficam no SVG (atributos + <animate>), ver WelcomeIntro.jsx */
 }
 
 /* a marca: o logo "corre" da esquerda pra direita e o nome sobe junto */
@@ -147,4 +121,44 @@
     opacity: 0;
     transform: scale(10);
   }
+}
+
+/* botão de pular: texto pequeno no canto de baixo, aparece depois de um instante e não disputa com a palavra */
+.welcome-intro__skip {
+  position: absolute;
+  right: max(1.25rem, env(safe-area-inset-right));
+  bottom: max(1.25rem, env(safe-area-inset-bottom));
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  min-height: 44px;
+  padding: 0 0.9rem;
+  border: 1px solid rgba(234, 255, 251, 0.14);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 550;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  opacity: 0;
+  animation: welcome-intro-skip 0.6s ease 0.6s forwards;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.welcome-intro__skip:hover,
+.welcome-intro__skip:focus-visible {
+  color: var(--text);
+  border-color: rgba(234, 255, 251, 0.32);
+}
+
+@keyframes welcome-intro-skip {
+  to {
+    opacity: 1;
+  }
+}
+
+.welcome-intro--leaving .welcome-intro__skip {
+  pointer-events: none;
 }

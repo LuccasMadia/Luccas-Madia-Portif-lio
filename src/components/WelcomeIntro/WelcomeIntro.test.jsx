@@ -43,6 +43,16 @@ describe('WelcomeIntro', () => {
     expect(onDone).toHaveBeenCalledTimes(1);
   });
 
+  it('has a Pular button that skips to the fade', () => {
+    const onDone = vi.fn();
+    const { container } = render(<WelcomeIntro onDone={onDone} />);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Pular' }));
+    expect(container.firstChild).toHaveClass('welcome-intro--leaving');
+    act(() => vi.advanceTimersByTime(700));
+    expect(onDone).toHaveBeenCalledTimes(1);
+  });
+
   it('shows again on every page load, even after being seen', () => {
     sessionStorage.setItem('madia.introSeen', '1'); // visita antiga ainda marcada
     expect(shouldShowIntro()).toBe(true);

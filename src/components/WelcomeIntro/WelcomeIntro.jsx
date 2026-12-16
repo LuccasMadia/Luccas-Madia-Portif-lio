@@ -1,5 +1,6 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import './WelcomeIntro.css';
+import { FiChevronRight } from 'react-icons/fi';
 import logoMark from '../../assets/brand/logo-mark.png';
 
 const WRITE_MS = 2800;
@@ -8,6 +9,9 @@ const BRAND_MS = 900;
 const HOLD_MS = 1100;
 const FADE_MS = 700;
 const FONT_WAIT_MS = 1500;
+// mesma curva da escrita no computador: começa devagar, corre no meio e assenta no fim
+const PEN_SPLINE = '0.45 0.05 0.35 1';
+const PEN_LENGTH = 620;
 
 // Vale só para este carregamento: recarregar a página zera e a abertura volta;
 // navegar entre Home e /projetos não repete.
@@ -32,6 +36,8 @@ export function shouldShowIntro() {
 export function WelcomeIntro({ onLeave, onDone }) {
   const [writing, setWriting] = useState(false);
   const [leaving, setLeaving] = useState(false);
+  const sweepRef = useRef(null);
+  const penRef = useRef(null);
 
   useEffect(() => {
     seenThisLoad = true;
@@ -48,8 +54,12 @@ export function WelcomeIntro({ onLeave, onDone }) {
     };
   }, []);
 
+  // a escrita é animação do próprio SVG (SMIL), não CSS: o Safari do iPhone não redesenha animação de CSS
+  // dentro de <mask>, e a palavra aparecia de uma vez em vez de ser escrita
   useEffect(() => {
     if (!writing) return undefined;
+    sweepRef.current?.beginElement?.();
+    penRef.current?.beginElement?.();
     const leaveTimer = setTimeout(() => setLeaving(true), BRAND_DELAY_MS + BRAND_MS + HOLD_MS);
     return () => clearTimeout(leaveTimer);
   }, [writing]);
@@ -65,7 +75,6 @@ export function WelcomeIntro({ onLeave, onDone }) {
     <div
       className={`welcome-intro${writing ? ' welcome-intro--writing' : ''}${leaving ? ' welcome-intro--leaving' : ''}`}
       style={{
-        '--write-ms': `${WRITE_MS}ms`,
         '--fade-ms': `${FADE_MS}ms`,
         '--brand-delay': `${BRAND_DELAY_MS}ms`,
         '--brand-ms': `${BRAND_MS}ms`,
@@ -81,12 +90,47 @@ export function WelcomeIntro({ onLeave, onDone }) {
             <stop offset="1" stopColor="#000" />
           </linearGradient>
           <mask id="welcome-intro-sweep">
-            <rect className="welcome-intro__sweep" x="0" y="-40" width="680" height="280" fill="url(#welcome-intro-edge)" />
+            <rect x="-680" y="-40" width="680" height="280" fill="url(#welcome-intro-edge)">
+              <animate
+                ref={sweepRef}
+                attributeName="x"
+                from="-680"
+                to="0"
+                dur={`${WRITE_MS}ms`}
+                begin="indefinite"
+                fill="freeze"
+                calcMode="spline"
+                keyTimes="0;1"
+                keySplines={PEN_SPLINE}
+              />
+            </rect>
           </mask>
           {/* a "caneta": traço grosso que percorre o desenho das letras e revela o preenchimento */}
           <mask id="welcome-intro-pen">
             <g mask="url(#welcome-intro-sweep)">
-              <text className="welcome-intro__pen" x="320" y="140" textAnchor="middle">Bem-vindo</text>
+              {/* a caneta anda um pouco à frente da varredura: o contorno longo do "B" não revela pedaços soltos */}
+              <text
+                className="welcome-intro__pen"
+                x="320"
+                y="140"
+                textAnchor="middle"
+                strokeDasharray={PEN_LENGTH}
+                strokeDashoffset={PEN_LENGTH}
+              >
+                Bem-vindo
+                <animate
+                  ref={penRef}
+                  attributeName="stroke-dashoffset"
+                  from={PEN_LENGTH}
+                  to="0"
+                  dur={`${Math.round(WRITE_MS * 0.8)}ms`}
+                  begin="indefinite"
+                  fill="freeze"
+                  calcMode="spline"
+                  keyTimes="0;1"
+                  keySplines={PEN_SPLINE}
+                />
+              </text>
             </g>
           </mask>
         </defs>
@@ -101,6 +145,19 @@ export function WelcomeIntro({ onLeave, onDone }) {
           <span className="welcome-intro__a">à</span> Madia Consultoria
         </span>
       </div>
+
+      {/* discreto, no canto: para quem já viu a abertura (clicar em qualquer lugar também pula) */}
+      <button
+        type="button"
+        className="welcome-intro__skip"
+        onClick={(event) => {
+          event.stopPropagation();
+          setLeaving(true);
+        }}
+      >
+        Pular
+        <FiChevronRight aria-hidden="true" />
+      </button>
     </div>
   );
 }
