@@ -4,9 +4,11 @@ import { useActiveSection } from '../../hooks/useActiveSection';
 import { scrollToSection } from '../../utils/scrollToSection';
 import './Header.css';
 
+// a ordem é a da página; o id 'sobre' fica para links antigos continuarem funcionando
 const NAV_ITEMS = [
-  { id: 'sobre', label: 'Sobre' },
+  { id: 'sobre', label: 'Início' },
   { id: 'servicos', label: 'Serviços' },
+  { id: 'processo', label: 'Como funciona' },
   { id: 'projetos', label: 'Projetos' },
   { id: 'contato', label: 'Contato' },
 ];
@@ -21,10 +23,12 @@ function navItemsFor(showClients) {
 }
 
 // ready: a abertura saiu; o logo aparece e depois os itens do menu entram um a um
-export function Header({ name, showClients = false, ready = true }) {
+// current: fora da home, o item que representa a página (ex.: 'projetos' em /projetos)
+export function Header({ name, showClients = false, ready = true, current = null }) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const navItems = navItemsFor(showClients);
-  const activeId = useActiveSection(navItems.map((item) => item.id));
+  const sectionId = useActiveSection(navItems.map((item) => item.id));
+  const activeId = current ?? sectionId;
 
   const closeMenu = () => setIsMenuOpen(false);
   const isHome = typeof window !== 'undefined' && window.location.pathname === '/';

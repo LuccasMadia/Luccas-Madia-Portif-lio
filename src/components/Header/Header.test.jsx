@@ -5,7 +5,7 @@ describe('Header', () => {
   it('renders a link for every nav section', () => {
     render(<Header name="Luccas Madia" />);
 
-    ['Sobre', 'Serviços', 'Projetos', 'Contato'].forEach((label) => {
+    ['Início', 'Serviços', 'Como funciona', 'Projetos', 'Contato'].forEach((label) => {
       expect(screen.getByRole('link', { name: label })).toBeInTheDocument();
     });
   });

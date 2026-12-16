@@ -18,7 +18,7 @@ export function Footer({ name }) {
       </p>
       <div className="footer__links">
         <a href={isHome ? '#sobre' : '/#sobre'} onClick={(event) => handleClick(event, 'sobre', isHome)}>
-          Sobre
+          Início
         </a>
         <a href={isHome ? '#projetos' : '/#projetos'} onClick={(event) => handleClick(event, 'projetos', isHome)}>
           Projetos
