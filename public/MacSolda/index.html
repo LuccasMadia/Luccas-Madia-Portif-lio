@@ -151,6 +151,7 @@ const S=[
  ]},
 ];
 
+const SHEET="https://script.google.com/macros/s/AKfycbwMjIzL4A8WA_a6cLGclt_d0W4JEZ6TAmxdmdIimeK2APBN0hBhdqrJu3C4Tpchvw/exec";// URL do App da Web do Google Apps Script
 const KEY="levantamento-bot-v1";
 let A={};
 try{A=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){A={}}
@@ -195,6 +196,7 @@ f.innerHTML=
    <h2 tabindex="-1">Revisar e enviar</h2>
    <p id="falta"></p>
    <div class="acts">
+    <button type="button" class="p wa" id="send" hidden>Enviar respostas${ARR_R}</button>
     <a class="btn p wa" id="wa" href="https://wa.me/5567998746300" target="_blank" rel="noopener">${WA}Enviar para a Madia</a>
     <button type="button" class="s" id="copy">Copiar</button>
    </div>
@@ -262,6 +264,20 @@ f.addEventListener("keydown",e=>{
   if(e.key==="Enter"&&e.target.matches('input[type=text]')){e.preventDefault();go(cur+1,true)}
 });
 const msg=document.getElementById("msg");
+if(SHEET){
+  document.getElementById("send").hidden=false;
+  const w=document.getElementById("wa");w.classList.replace("p","s");w.lastChild.textContent="WhatsApp";
+}
+document.getElementById("send").addEventListener("click",async e=>{
+  const b=e.currentTarget;if(b.disabled)return;
+  const data={};for(const x of all)data[x.sec.t+" · "+x.q]=ans(x);
+  b.disabled=true;msg.textContent="Enviando…";
+  try{
+    await fetch(SHEET,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(data)});
+    msg.textContent="Respostas enviadas. Obrigado! Se mudar algo, pode enviar de novo.";
+  }catch(err){msg.textContent="Não foi possível enviar agora. Verifique a internet ou use o botão WhatsApp."}
+  finally{setTimeout(()=>{b.disabled=false},3000)}
+});
 document.getElementById("copy").addEventListener("click",async()=>{
   const t=render();
   try{await navigator.clipboard.writeText(t);msg.textContent="Respostas copiadas. Agora é só colar na conversa ou no e-mail."}
