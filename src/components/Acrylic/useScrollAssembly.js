@@ -78,13 +78,17 @@ export function useScrollAssembly() {
       (context) => {
         const { wide } = context.conditions;
         const rails = gsap.utils.toArray('[data-rail]');
+        const cleanups = [];
         rails.forEach((rail) => {
           const section = rail.closest('section') || rail;
           const title = section.querySelector('.process__title');
           let geometry = railGeometry(rail);
-          let track = 0;
-          let fill = 0;
+          // lê o valor que está na tela agora: quando a página pula (menu, link, refresh) a animação vai direto
+          // ao ponto final sem avisar cada passo, e um valor guardado ficaria velho (pinos e nomes escondidos)
+          const live = (name) => Number.parseFloat(gsap.getProperty(rail, name)) || 0;
           const update = () => {
+            const track = live('--rail-track');
+            const fill = live('--rail-progress');
             const laidUpTo = geometry.start + track * geometry.length;
             const lit = track >= 1 ? litStops(geometry.start + fill * geometry.length, geometry.centers) : 0;
             geometry.stops.forEach((stop, i) => {
@@ -109,6 +113,7 @@ export function useScrollAssembly() {
               refreshPriority: 2, // medido antes do pin do verde, que começa logo depois
               invalidateOnRefresh: true,
               onRefresh: remeasure,
+              onUpdate: update,
             },
           });
           draw.fromTo(
@@ -118,10 +123,7 @@ export function useScrollAssembly() {
               '--rail-track': 1,
               duration: 1,
               ease: 'power1.inOut',
-              onUpdate() {
-                track = Number(gsap.getProperty(rail, '--rail-track')) || 0;
-                update();
-              },
+              onUpdate: update,
             },
           );
           if (title) draw.fromTo(title, { y: 24, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.45 }, '-=0.15');
@@ -133,6 +135,7 @@ export function useScrollAssembly() {
             {
               '--rail-progress': 1,
               ease: 'none',
+              onUpdate: update, // acompanha o verde como ele aparece (com o atraso do scrub), não a rolagem crua
               scrollTrigger: wide
                 ? {
                     trigger: section,
@@ -143,10 +146,7 @@ export function useScrollAssembly() {
                     refreshPriority: 1, // o espaço do pin empurra o que vem abaixo: mede este antes dos outros
                     invalidateOnRefresh: true,
                     onRefresh: remeasure,
-                    onUpdate: (self) => {
-                      fill = self.progress;
-                      update();
-                    },
+                    onUpdate: update,
                   }
                 : {
                     trigger: rail,
@@ -154,19 +154,20 @@ export function useScrollAssembly() {
                     end: 'bottom 45%',
                     scrub: 0.6,
                     onRefresh: remeasure,
-                    onUpdate: (self) => {
-                      fill = self.progress;
-                      update();
-                    },
+                    onUpdate: update,
                   },
             },
           );
+          ScrollTrigger.addEventListener('refresh', remeasure);
+          cleanups.push(() => ScrollTrigger.removeEventListener('refresh', remeasure));
         });
-        return () =>
+        return () => {
+          cleanups.forEach((done) => done());
           rails.forEach((rail) => {
             rail.classList.remove('is-filling', 'is-drawing');
             Array.from(rail.children).forEach((stop) => stop.classList.remove('is-lit', 'is-laid'));
           });
+        };
       },
     );
 

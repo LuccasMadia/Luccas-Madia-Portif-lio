@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Header } from '../components/Header/Header';
 import { HeroPlaque } from '../components/HeroPlaque/HeroPlaque';
 import { ServicesDirectory } from '../components/ServicesDirectory/ServicesDirectory';
@@ -23,10 +24,18 @@ export function Home() {
   useSheen();
   useScrollAssembly();
 
+  // vem de outra página com #secao (ex.: /#contato): espera as animações de rolagem serem montadas no topo
+  // e só então desce. Criar os gatilhos com a página já rolada quebra o GSAP e deixa a tela em branco.
   useEffect(() => {
-    if (!window.location.hash) return;
-    const id = window.location.hash.slice(1);
-    document.getElementById(id)?.scrollIntoView();
+    if (!window.location.hash) return undefined;
+    const id = decodeURIComponent(window.location.hash.slice(1));
+    let frame = requestAnimationFrame(() => {
+      frame = requestAnimationFrame(() => {
+        ScrollTrigger.refresh();
+        document.getElementById(id)?.scrollIntoView();
+      });
+    });
+    return () => cancelAnimationFrame(frame);
   }, []);
 
   return (
