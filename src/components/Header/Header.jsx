@@ -20,7 +20,8 @@ function navItemsFor(showClients) {
   return [...NAV_ITEMS.slice(0, afterProjects), CLIENTS_ITEM, ...NAV_ITEMS.slice(afterProjects)];
 }
 
-export function Header({ name, showClients = false }) {
+// ready: a abertura saiu; o logo aparece e depois os itens do menu entram um a um
+export function Header({ name, showClients = false, ready = true }) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const navItems = navItemsFor(showClients);
   const activeId = useActiveSection(navItems.map((item) => item.id));
@@ -39,7 +40,7 @@ export function Header({ name, showClients = false }) {
   };
 
   return (
-    <header className="header">
+    <header className={`header ${ready ? 'header--enter' : 'header--waiting'}`}>
       <div className="header__inner">
         <a
           href={isHome ? '#sobre' : '/#sobre'}
@@ -50,11 +51,12 @@ export function Header({ name, showClients = false }) {
         </a>
         <div className="header__actions">
           <nav className={`header__nav ${isMenuOpen ? 'header__nav--open' : ''}`}>
-            {navItems.map((item) => (
+            {navItems.map((item, index) => (
               <a
                 key={item.id}
                 href={isHome ? `#${item.id}` : `/#${item.id}`}
                 className={`header__link ${activeId === item.id ? 'header__link--active' : ''}`}
+                style={{ '--i': index }}
                 onClick={(event) => handleNavClick(event, item.id)}
               >
                 {item.label}

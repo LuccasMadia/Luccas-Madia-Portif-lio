@@ -18,6 +18,16 @@ describe('Header', () => {
     expect(screen.getByRole('link', { name: 'Clientes' })).toHaveAttribute('href', '#clientes');
   });
 
+  it('waits for the intro to leave before running its entrance', () => {
+    const { container, rerender } = render(<Header name="Luccas Madia" ready={false} />);
+    const header = container.querySelector('header');
+    expect(header).toHaveClass('header--waiting');
+
+    rerender(<Header name="Luccas Madia" ready />);
+    expect(header).toHaveClass('header--enter');
+    expect(header).not.toHaveClass('header--waiting');
+  });
+
   it('toggles the mobile menu when the hamburger button is clicked', () => {
     render(<Header name="Luccas Madia" />);
     const toggle = screen.getByRole('button', { name: 'Abrir menu' });

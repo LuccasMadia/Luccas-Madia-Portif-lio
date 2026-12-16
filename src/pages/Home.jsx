@@ -31,7 +31,7 @@ export function Home() {
     <>
       {showIntro && <WelcomeIntro onLeave={startHero} onDone={finishIntro} />}
       <CustomCursor />
-      <Header name={about.name} showClients={hasClientsContent(clientMedia, googleReviews)} />
+      <Header name={about.name} showClients={hasClientsContent(clientMedia, googleReviews)} ready={heroReady} />
       <main>
         <Hero about={about} services={services} ready={heroReady} />
         <Services services={services} />

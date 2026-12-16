@@ -95,3 +95,67 @@
     display: flex;
   }
 }
+
+/* ---- entrada: tudo sai da esquerda pra direita: o logo "corre" como na abertura e os itens deslizam um a um ---- */
+.header {
+  --header-items-at: 500ms; /* quando o primeiro item entra, com o logo já quase todo à vista */
+  --header-step: 90ms;
+}
+
+.header--waiting .header__logo-image,
+.header--waiting .header__link,
+.header--waiting .header__whatsapp,
+.header--waiting .header__toggle {
+  opacity: 0;
+}
+
+.header--enter .header__logo-image {
+  animation: header-logo 0.9s cubic-bezier(0.45, 0.05, 0.35, 1) both;
+}
+
+.header--enter .header__link,
+.header--enter .header__whatsapp {
+  animation: header-item 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(var(--header-items-at) + var(--i, 0) * var(--header-step));
+}
+
+@keyframes header-logo {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes header-item {
+  from {
+    opacity: 0;
+    transform: translateX(-18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* no celular os itens ficam no menu fechado: quem entra é o botão do menu */
+@media (max-width: 860px) {
+  .header--enter .header__link {
+    animation: none;
+  }
+
+  .header--enter .header__toggle {
+    animation: header-item 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-delay: calc(var(--header-items-at) + var(--header-step));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header--enter .header__logo-image,
+  .header--enter .header__link,
+  .header--enter .header__whatsapp,
+  .header--enter .header__toggle {
+    animation: none;
+  }
+}
