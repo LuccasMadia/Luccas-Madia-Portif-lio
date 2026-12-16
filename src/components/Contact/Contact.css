@@ -6,9 +6,9 @@
   max-width: var(--max-width);
   margin: 0 auto;
   display: grid;
-  grid-template-columns: minmax(0, 1.4fr) auto;
-  gap: 2.5rem 3rem;
-  align-items: center;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 2.5rem clamp(2.5rem, 6vw, 5rem);
+  align-items: start;
   padding: clamp(2.75rem, 6vw, 5rem) clamp(2rem, 6vw, 5rem);
 }
 
@@ -24,38 +24,172 @@
   font-size: 1.1rem;
 }
 
+/* o toque do WhatsApp fica como alternativa ao formulário: menor, em linha */
 .contact__tap {
-  display: flex;
-  flex-direction: column;
+  display: inline-flex;
   align-items: center;
   gap: 1rem;
+  margin-top: 2.25rem;
   font-family: var(--font-heading);
-  font-size: 1.15rem;
+  font-size: 1.1rem;
   font-weight: 600;
-  text-align: center;
 }
 
 .contact__tap-ring {
   display: grid;
   place-items: center;
-  width: clamp(120px, 14vw, 168px);
-  height: clamp(120px, 14vw, 168px);
+  flex-shrink: 0;
+  width: 64px;
+  height: 64px;
   border-radius: 50%;
   background: var(--accent);
   color: var(--accent-ink);
-  box-shadow: 0 0 0 10px rgba(45, 212, 191, 0.1), 0 0 0 22px rgba(45, 212, 191, 0.05);
+  box-shadow: 0 0 0 7px rgba(45, 212, 191, 0.1), 0 0 0 15px rgba(45, 212, 191, 0.05);
   transition: transform 0.35s var(--ease-out), background 0.25s var(--ease-out), box-shadow 0.4s var(--ease-out);
 }
 
 .contact__tap-icon {
-  width: 46%;
-  height: 46%;
+  width: 48%;
+  height: 48%;
 }
 
 .contact__tap:hover .contact__tap-ring {
-  transform: scale(1.04);
+  transform: scale(1.05);
   background: #5ee6d3;
-  box-shadow: 0 0 0 14px rgba(45, 212, 191, 0.14), 0 0 0 30px rgba(45, 212, 191, 0.06);
+  box-shadow: 0 0 0 9px rgba(45, 212, 191, 0.14), 0 0 0 19px rgba(45, 212, 191, 0.06);
+}
+
+/* ---------- formulário ---------- */
+.contact-form {
+  display: grid;
+  gap: 1.1rem;
+}
+
+.contact-form__field {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.contact-form__field label {
+  font-size: 0.95rem;
+  font-weight: 550;
+  color: var(--text);
+}
+
+.contact-form input,
+.contact-form select {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 1rem;
+  border: 1px solid rgba(234, 255, 251, 0.16);
+  border-radius: 12px;
+  background: rgba(234, 255, 251, 0.04);
+  color: var(--text);
+  font: inherit;
+  font-size: 1rem;
+  caret-color: var(--accent);
+  transition: border-color 0.2s var(--ease-out), background 0.2s var(--ease-out);
+}
+
+.contact-form input::placeholder {
+  color: #7f908d;
+}
+
+.contact-form input:hover,
+.contact-form select:hover {
+  border-color: rgba(234, 255, 251, 0.3);
+}
+
+.contact-form input:focus-visible,
+.contact-form select:focus-visible {
+  outline: none;
+  border-color: var(--accent);
+  background: rgba(234, 255, 251, 0.07);
+}
+
+.contact-form select {
+  appearance: none;
+  padding-right: 2.75rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%239aaba8' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  cursor: pointer;
+}
+
+.contact-form select[data-empty] {
+  color: #7f908d;
+}
+
+.contact-form option {
+  background: #161818;
+  color: var(--text);
+}
+
+.contact-form :is(input, select)[aria-invalid='true'] {
+  border-color: #f87171;
+}
+
+.contact-form__error {
+  margin: 0;
+  color: #fca5a5;
+  font-size: 0.9rem;
+}
+
+.contact-form__trap {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.contact-form__submit {
+  justify-self: start;
+  min-width: 9rem;
+  margin-top: 0.4rem;
+}
+
+.contact-form__submit:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.contact-form__note {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.contact-form--done {
+  align-content: center;
+  justify-items: start;
+  gap: 0.6rem;
+  min-height: 100%;
+}
+
+.contact-form__check {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 0.4rem;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: 1.4rem;
+}
+
+.contact-form__done-title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 1.75rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.contact-form__done-text {
+  margin: 0;
+  color: var(--text-muted);
 }
 
 .contact__channels {
@@ -89,12 +223,9 @@
     border-radius: 18px;
   }
   .contact__tap {
-    flex-direction: row;
-    justify-content: flex-start;
-    text-align: left;
+    margin-top: 1.75rem;
   }
-  .contact__tap-ring {
-    width: 84px;
-    height: 84px;
+  .contact-form__submit {
+    justify-self: stretch;
   }
 }
