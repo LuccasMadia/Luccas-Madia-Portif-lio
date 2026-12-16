@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Mac Solda · Protótipo do assistente de WhatsApp</title>
+<link rel="icon" href="/macsolda-teste/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--wall:#202020;--raised:#2a2a2a;--acr:#050606;--ice:#eafffb;--gray:#9aaba8;--hair:rgba(234,255,251,.12);--edge:rgba(234,255,251,.14);--edge2:rgba(234,255,251,.26);--clear:rgba(234,255,251,.045);--teal:#2dd4bf;--lit:#5ee6d3;--tink:#04211c;--steel:#9aa2a3;--rim:#c9cfd0;--amber:#fbbf24;--red:#f87171;--ease:cubic-bezier(.16,1,.3,1)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--ice);font:1rem/1.55 "Hanken Grotesk",system-ui,sans-serif;-webkit-font-smoothing:antialiased;background:radial-gradient(ellipse 70% 55% at 50% 0%,#2e3332,transparent 70%),radial-gradient(ellipse 50% 40% at 100% 100%,rgba(45,212,191,.06),transparent 70%),var(--wall);padding:clamp(1rem,3vw,2rem) clamp(.75rem,3vw,2rem) 2.5rem}
+h1,h2,h3{font-family:"Familjen Grotesk","Hanken Grotesk",sans-serif;font-weight:600;margin:0;text-wrap:balance}
+.wrap{max-width:1180px;margin:0 auto}
+header.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:1rem 2rem;margin-bottom:1.5rem}
+.brand{display:flex;align-items:center;gap:.6rem;color:var(--gray);font-size:.92rem;margin-bottom:.9rem}
+.brand img{width:28px;height:28px;object-fit:contain}
+.brand b{color:var(--ice);font-family:"Familjen Grotesk";font-weight:600}
+h1{font-size:clamp(1.7rem,4.2vw,2.6rem);line-height:1.05;letter-spacing:-.03em}
+.lead{color:var(--gray);margin:.6rem 0 0;max-width:56ch}
+.tag{display:inline-flex;align-items:center;gap:.4rem;font-size:.8rem;color:var(--gray);border:1px solid var(--edge);border-radius:999px;padding:.3rem .8rem}
+.tabs{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 1.5rem;padding:0;list-style:none}
+.tabs button{font:550 .92rem "Hanken Grotesk",sans-serif;min-height:44px;padding:.55rem 1rem;border-radius:999px;border:1px solid var(--edge2);background:transparent;color:var(--ice);cursor:pointer;transition:background .25s var(--ease),color .25s var(--ease),border-color .25s var(--ease)}
+.tabs button:hover{border-color:var(--lit)}
+.tabs button[aria-selected=true]{background:var(--teal);border-color:var(--teal);color:var(--tink)}
+.tabs small{opacity:.7;margin-left:.35rem;font-weight:500}
+.stage{display:grid;grid-template-columns:minmax(300px,380px) 1fr;gap:clamp(1.25rem,3vw,2.5rem);align-items:start}
+@media (max-width:860px){.stage{grid-template-columns:1fr}.phone{margin:0 auto}}
+
+/* phone */
+.phone{width:100%;max-width:380px;border-radius:38px;padding:10px;background:linear-gradient(160deg,#3a3f40,#151717);box-shadow:0 30px 60px -20px rgba(0,0,0,.7),inset 0 0 0 1px rgba(255,255,255,.08)}
+.screen{border-radius:30px;overflow:hidden;background:#0d1514;height:min(720px,78vh);display:flex;flex-direction:column}
+.bar{display:flex;align-items:center;gap:.65rem;padding:1.6rem .9rem .7rem;background:#17201f;border-bottom:1px solid var(--hair)}
+.av{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font:700 .85rem "Familjen Grotesk";background:#c9cfd0;color:#111}
+.bar b{display:block;font-size:.98rem;line-height:1.2}
+.bar span{font-size:.75rem;color:var(--gray)}
+.chat{flex:1;overflow-y:auto;padding:1rem .75rem 1.25rem;display:flex;flex-direction:column;gap:.4rem;scroll-behavior:smooth;background-image:radial-gradient(rgba(234,255,251,.035) 1px,transparent 1px);background-size:18px 18px}
+.msg{max-width:84%;padding:.5rem .7rem .35rem;border-radius:12px;font-size:.9rem;line-height:1.42;position:relative;animation:pop .35s var(--ease)}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.msg .t{display:block;text-align:right;font-size:.68rem;color:rgba(234,255,251,.5);margin-top:.15rem}
+.msg .who{display:block;font-size:.72rem;font-weight:700;margin-bottom:.1rem}
+.c{align-self:flex-end;background:#1d4a40;border-top-right-radius:4px}
+.b,.a{align-self:flex-start;background:#222b2a;border-top-left-radius:4px}
+.b .who{color:var(--lit)}
+.a .who{color:var(--amber)}
+.sys{align-self:center;max-width:92%;text-align:center;font-size:.74rem;color:var(--ice);background:rgba(234,255,251,.08);border-radius:8px;padding:.3rem .7rem;animation:pop .35s var(--ease)}
+.sys.day{background:transparent;color:var(--gray)}
+.photo{width:190px;height:140px;border-radius:8px;display:block;margin-bottom:.3rem;background:#3a3f3f}
+.audio{display:flex;align-items:center;gap:.5rem;min-width:190px}
+.audio i{width:28px;height:28px;border-radius:50%;background:rgba(234,255,251,.15);display:grid;place-items:center;font-style:normal;font-size:.7rem}
+.wave{flex:1;display:flex;align-items:center;gap:2px;height:22px}
+.wave s{flex:1;background:rgba(234,255,251,.55);border-radius:2px}
+.tr{display:block;margin-top:.35rem;font-size:.76rem;color:var(--gray);font-style:italic}
+.typing{align-self:flex-start;background:#222b2a;border-radius:12px;padding:.6rem .8rem;display:flex;gap:4px}
+.typing span{width:6px;height:6px;border-radius:50%;background:var(--gray);animation:blink 1s infinite}
+.typing span:nth-child(2){animation-delay:.15s}.typing span:nth-child(3){animation-delay:.3s}
+@keyframes blink{0%,60%,100%{opacity:.25}30%{opacity:1}}
+.input{display:flex;gap:.5rem;padding:.6rem .7rem 1rem;background:#17201f}
+.input div{flex:1;border-radius:999px;background:#222b2a;color:var(--gray);font-size:.85rem;padding:.55rem .9rem}
+.input b{width:38px;height:38px;border-radius:50%;background:#1d4a40;display:grid;place-items:center;font-size:.8rem}
+
+.controls{display:flex;justify-content:center;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+.controls button{font:650 .9rem "Hanken Grotesk",sans-serif;min-height:44px;padding:.55rem 1.1rem;border-radius:999px;cursor:pointer;border:1px solid var(--edge2);background:transparent;color:var(--ice);transition:background .25s var(--ease),border-color .25s var(--ease)}
+.controls button:hover{border-color:var(--lit)}
+.controls .main{background:var(--teal);border-color:var(--teal);color:var(--tink);min-width:130px}
+.controls .main:hover{background:var(--lit)}
+.controls button:disabled{opacity:.35;cursor:default}
+.progress{text-align:center;color:var(--gray);font-size:.8rem;margin-top:.5rem;font-variant-numeric:tabular-nums}
+
+/* panel */
+.side{display:grid;gap:1rem}
+.plaque{background:var(--acr);border:1px solid var(--edge);border-radius:22px;padding:clamp(1.1rem,2.5vw,1.6rem);box-shadow:0 20px 40px -24px rgba(0,0,0,.8);position:relative}
+.plaque::before,.plaque::after{content:"";position:absolute;top:14px;width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 35% 35%,var(--rim),var(--steel) 60%,#555);box-shadow:0 1px 2px rgba(0,0,0,.6)}
+.plaque::before{left:14px}.plaque::after{right:14px}
+.ph{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:1rem}
+.kicker{margin:0;color:var(--teal);font:600 .74rem "Hanken Grotesk",sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.ph h2{font-size:1.3rem;letter-spacing:-.02em;margin-top:.2rem}
+.status{display:inline-flex;align-items:center;gap:.45rem;font-size:.82rem;font-weight:600;border-radius:999px;padding:.35rem .85rem;border:1px solid var(--edge2);transition:all .3s var(--ease)}
+.status::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.st-bot{color:var(--lit)}.st-human{color:var(--amber)}.st-wait{color:var(--gray)}.st-urgent{color:var(--red)}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:.6rem;margin:0}
+.f{border:1px solid var(--hair);border-radius:14px;padding:.6rem .8rem;background:var(--clear);transition:border-color .4s var(--ease),background .4s var(--ease)}
+.f dt{font-size:.74rem;color:var(--gray)}
+.f dd{margin:.1rem 0 0;font-weight:600;font-size:.95rem}
+.f.empty dd{color:rgba(234,255,251,.3);font-weight:400}
+.f.flash{border-color:var(--teal);background:rgba(45,212,191,.08)}
+.f.wide{grid-column:1/-1}
+.notes{list-style:none;margin:0;padding:0;display:grid;gap:.55rem;counter-reset:n}
+.notes li{display:grid;grid-template-columns:26px 1fr;gap:.6rem;font-size:.9rem;color:var(--gray);animation:pop .35s var(--ease)}
+.notes li::before{counter-increment:n;content:counter(n);width:26px;height:26px;border-radius:50%;border:1px solid var(--edge2);display:grid;place-items:center;font-size:.75rem;color:var(--ice)}
+.notes li.now{color:var(--ice)}
+.notes li.now::before{background:var(--teal);border-color:var(--teal);color:var(--tink)}
+.notes .empty{display:block;color:rgba(234,255,251,.35)}
+.notes .empty::before{display:none}
+.rules{display:flex;flex-wrap:wrap;gap:.4rem;margin:0;padding:0;list-style:none}
+.rules li{font-size:.8rem;border:1px solid var(--edge);border-radius:999px;padding:.25rem .7rem;color:var(--gray)}
+footer{margin-top:2rem;color:var(--gray);font-size:.8rem;text-align:center}
+.chat{cursor:pointer}
+kbd{font:600 .75rem "Hanken Grotesk",sans-serif;border:1px solid var(--edge2);border-bottom-width:2px;border-radius:6px;padding:.05rem .4rem;color:var(--ice)}
+.keys{color:var(--gray);font-size:.8rem}
+.hd-right{display:grid;gap:.45rem;justify-items:end}
+@media (hover:none){.hd-right .keys{display:none}}
+/* notebook: tudo cabe numa tela, sem rolar a página */
+@media (min-width:900px) and (min-height:560px){
+  body{height:100vh;height:100dvh;overflow:hidden;padding:clamp(.75rem,2vh,1.5rem) clamp(1rem,2.5vw,2rem)}
+  .wrap{height:100%;max-width:1320px;display:flex;flex-direction:column}
+  header.top{margin-bottom:clamp(.5rem,1.6vh,1rem);align-items:center}
+  .brand{margin-bottom:.25rem;font-size:.85rem}
+  h1{font-size:clamp(1.35rem,3.2vh,1.9rem)}
+  .lead{display:none}
+  .tabs{margin-bottom:clamp(.6rem,1.8vh,1.1rem);flex-wrap:nowrap}
+  .tabs button{min-height:38px;padding:.4rem .9rem;font-size:.86rem;white-space:nowrap}
+  .stage{flex:1;min-height:0;grid-template-columns:clamp(300px,25vw,360px) 1fr;align-items:stretch}
+  .left{display:flex;flex-direction:column;min-height:0}
+  .phone{flex:1;min-height:0;display:flex;border-radius:34px;padding:8px}
+  .screen{height:auto;flex:1;border-radius:27px}
+  .bar{padding:.9rem .9rem .6rem}
+  .controls{margin-top:.7rem;flex-wrap:nowrap}
+  .controls button{min-height:40px;padding:.45rem .95rem;white-space:nowrap}
+  .progress{margin-top:.35rem}
+  .side{min-height:0;grid-template-rows:auto minmax(0,1fr) auto;gap:clamp(.6rem,1.6vh,1rem)}
+  .plaque{padding:clamp(.8rem,1.8vh,1.2rem) 1.3rem;border-radius:18px}
+  .plaque::before,.plaque::after{top:10px;width:7px;height:7px}.plaque::before{left:10px}.plaque::after{right:10px}
+  .ph{margin-bottom:clamp(.5rem,1.2vh,.8rem)}
+  .ph h2{font-size:1.1rem}
+  .fields{grid-template-columns:repeat(4,minmax(0,1fr));gap:.5rem}
+  .f{padding:.45rem .7rem}.f dd{font-size:.9rem}
+  .notes-box{display:flex;flex-direction:column}
+  .notes{overflow-y:auto;min-height:0;flex:1;padding-right:.3rem;align-content:start}
+  .notes li{font-size:.88rem}
+  .rules-box .ph{display:none}
+  .rules li{font-size:.76rem;padding:.2rem .6rem}
+  footer{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div>
+    <div class="brand"><img src="/macsolda-teste/logo.png" alt=""><span><b>Madia Consultoria</b> · para Mac Solda</span></div>
+    <h1>Como o assistente de WhatsApp vai atender</h1>
+    <p class="lead">Escolha uma situação e avance mensagem por mensagem. À esquerda, o que o cliente vê no celular. À direita, o que o vendedor recebe e por que o assistente agiu assim.</p>
+  </div>
+  <div class="hd-right"><span class="tag">Protótipo visual · nomes e números fictícios</span><div class="keys"><kbd>&larr;</kbd> <kbd>&rarr;</kbd> ou clique na conversa: avança · <kbd>&uarr;</kbd> <kbd>&darr;</kbd> ou <kbd>1</kbd>–<kbd>6</kbd>: troca a situação</div></div>
+</header>
+
+<ul class="tabs" role="tablist" id="tabs"></ul>
+
+<div class="stage">
+  <div class="left">
+    <div class="phone">
+      <div class="screen">
+        <div class="bar"><div class="av" id="av">MS</div><div><b id="chatName">Mac Solda</b><span id="chatSub">conta comercial</span></div></div>
+        <div class="chat" id="chat" aria-live="polite"></div>
+        <div class="input"><div>Mensagem</div><b>&#10148;</b></div>
+      </div>
+    </div>
+    <div class="controls">
+      <button id="back" aria-label="Voltar uma mensagem">&larr; Voltar</button>
+      <button id="next" class="main" aria-label="Avançar uma mensagem">Avançar &rarr;</button>
+      <button id="reset" aria-label="Recomeçar" title="Recomeçar">&#8634;</button>
+    </div>
+    <div class="progress" id="prog"></div>
+  </div>
+
+  <div class="side">
+    <section class="plaque">
+      <div class="ph">
+        <div><p class="kicker" id="panelKicker">Painel do vendedor</p><h2 id="panelTitle">Resumo da conversa</h2></div>
+        <span class="status st-bot" id="status">Assistente atendendo</span>
+      </div>
+      <dl class="fields" id="fields"></dl>
+    </section>
+    <section class="plaque notes-box">
+      <div class="ph"><div><p class="kicker">Passo a passo</p><h2>Por que o assistente fez isso</h2></div></div>
+      <ol class="notes" id="notes"></ol>
+    </section>
+    <section class="plaque rules-box">
+      <div class="ph"><div><p class="kicker">Regras combinadas</p><h2>Valem em toda conversa</h2></div></div>
+      <ul class="rules">
+        <li>Atende das 7h às 17h</li><li>Não informa preço nem estoque</li><li>Não dá desconto</li><li>Não promete prazo</li>
+        <li>Sem emojis e sem gírias</li><li>Simpático e direto</li><li>Sempre passa para um vendedor</li>
+        <li>Entrega só na cidade</li><li>Pix, cartão, boleto, dinheiro, faturado</li><li>Histórico guardado por 6 meses</li>
+      </ul>
+    </section>
+  </div>
+</div>
+<footer>Protótipo para conversa com a Mac Solda. O assistente real usa o número atual da loja e o catálogo do Athena.</footer>
+</div>
+
+<script>
+const BOLT = `<svg class="photo" viewBox="0 0 190 140" role="img" aria-label="Foto de um parafuso"><rect width="190" height="140" fill="#4a4f4e"/><rect x="0" y="100" width="190" height="40" fill="#3b3f3e"/><g transform="rotate(-18 95 70)"><rect x="40" y="58" width="30" height="34" rx="3" fill="#b9c0c1"/><rect x="44" y="58" width="6" height="34" fill="#d9dfe0"/><rect x="70" y="66" width="80" height="18" fill="#a3aaab"/>${Array.from({length:12},(_,i)=>`<line x1="${74+i*6.4}" y1="66" x2="${78+i*6.4}" y2="84" stroke="#7d8485" stroke-width="1.5"/>`).join("")}</g></svg>`;
+
+const S = [
+{ id:"orcamento", label:"Orçamento com descrição vaga", hint:"09:12",
+  contact:["Mac Solda","conta comercial","MS"],
+  fields:[["Cliente"],["Empresa"],["Tipo de cliente"],["Pedido",1],["Medida"],["Quantidade"],["Onde vai usar"],["Motivo da passagem"]],
+  steps:[
+  {w:"sys",cls:"day",x:"Hoje"},
+  {w:"c",x:"Bom dia, vocês tem parafuso do portão?",t:"09:12",n:"O cliente descreve a peça de um jeito vago, como acontece muito na loja."},
+  {w:"b",x:"Bom dia! Aqui é o assistente virtual da Mac Solda. Vou entender o seu pedido e passar para um vendedor. Qual é a medida do parafuso? Pode mandar por texto, foto ou áudio.",t:"09:12",n:"Se apresenta como assistente virtual, sem nome. Antes de qualquer coisa, pergunta a medida.",st:"bot"},
+  {w:"c",k:"audio",d:"0:12",tr:"É aquele sextavado, acho que é 3/8 por 2 polegadas, do portão de correr.",t:"09:13",n:"O áudio é transcrito, e o assistente entende a medida dita pelo cliente.",set:{"Pedido":"Parafuso sextavado","Medida":"3/8\" x 2\""}},
+  {w:"b",x:"Entendi: parafuso sextavado 3/8\" x 2\". Quantas unidades você precisa, e onde ele vai ser usado?",t:"09:13",n:"Confirma o que entendeu e faz as outras perguntas que o vendedor sempre faz: quantidade e onde a peça vai ser usada."},
+  {w:"c",x:"20 unidades, é pro portão de correr de ferro. Quanto fica?",t:"09:14",set:{"Quantidade":"20 unidades","Onde vai usar":"Portão de correr de ferro"},n:"O cliente pergunta o preço."},
+  {w:"b",x:"Anotado. O preço e a disponibilidade quem confirma é o vendedor, que já vai receber seu pedido completo. Qual é o seu nome e, se for o caso, a empresa?",t:"09:14",n:"Não informa preço nem estoque. Isso fica sempre com o vendedor. Pede nome e empresa para o resumo."},
+  {w:"c",x:"Carlos, da Serralheria Pantanal",t:"09:15",set:{"Cliente":"Carlos","Empresa":"Serralheria Pantanal","Tipo de cliente":"Serralheria"}},
+  {w:"b",x:"Obrigado, Carlos. Seu pedido foi passado para um vendedor, que responde por aqui em seguida.",t:"09:15",n:"Pedido entendido, então passa para um vendedor. Não promete prazo.",set:{"Motivo da passagem":"Pedido entendido"},st:"human"},
+  {w:"sys",x:"Conversa passada para Júlio · resumo enviado"},
+  {w:"a",who:"Júlio",x:"Bom dia, Carlos! Temos o sextavado 3/8 x 2 zincado, as 20 unidades ficam em R$ 24,00. Quer que separe?",t:"09:17",n:"O vendedor entra já sabendo tudo e responde direto, sem repetir perguntas."}
+]},
+{ id:"foto", label:"Cliente manda foto", hint:"10:40",
+  contact:["Mac Solda","conta comercial","MS"],
+  fields:[["Cliente"],["Empresa"],["Tipo de cliente"],["Pedido",1],["Medida"],["Quantidade"],["Onde vai usar"],["Motivo da passagem"]],
+  steps:[
+  {w:"sys",cls:"day",x:"Hoje"},
+  {w:"c",k:"photo",x:"Preciso de 4 desse",t:"10:40",n:"O cliente manda uma foto da peça.",set:{"Pedido":"Parafuso (foto recebida)","Quantidade":"4 unidades"}},
+  {w:"b",x:"Bom dia! Aqui é o assistente virtual da Mac Solda. Recebi a foto. Para não errar a peça, consegue medir o diâmetro da rosca e o comprimento?",t:"10:40",n:"Pela foto não dá para ter certeza do tamanho, então pede a medida.",st:"bot"},
+  {w:"c",x:"M10 com 30 mm",t:"10:42",set:{"Pedido":"Parafuso sextavado M10","Medida":"M10 x 30 mm"}},
+  {w:"b",x:"Certo, M10 x 30 mm. Onde ele vai ser usado?",t:"10:42",n:"Pergunta onde a peça vai ser usada."},
+  {w:"c",x:"Suspensão de caminhão. Precisa ser classe 10.9?",t:"10:43",set:{"Onde vai usar":"Suspensão de caminhão"},n:"Aparece uma dúvida técnica."},
+  {w:"b",x:"Essa é uma dúvida técnica, então vou chamar um vendedor para te orientar. Qual é o seu nome e o nome da oficina?",t:"10:43",n:"Dúvida técnica é um dos casos que vão direto para o vendedor. O assistente não opina sobre qual peça usar."},
+  {w:"c",x:"Rogério, Auto Mecânica Bom Jesus",t:"10:44",set:{"Cliente":"Rogério","Empresa":"Auto Mecânica Bom Jesus","Tipo de cliente":"Oficina","Motivo da passagem":"Dúvida técnica"},st:"human"},
+  {w:"sys",x:"Conversa passada para um vendedor · resumo e foto enviados"},
+  {w:"a",who:"Vendedor",x:"Olá, Rogério. Para suspensão o ideal é classe 10.9 sim. Temos M10 x 30 nessa classe, já te passo o valor das 4.",t:"10:46"}
+]},
+{ id:"irritado", label:"Cliente irritado", hint:"14:05",
+  contact:["Mac Solda","conta comercial","MS"],
+  fields:[["Cliente"],["Nota fiscal"],["Prioridade"],["Pedido",1],["Motivo da passagem",1]],
+  steps:[
+  {w:"sys",cls:"day",x:"Hoje"},
+  {w:"c",x:"Comprei ontem e veio a peça errada. Já é a segunda vez!!",t:"14:05",n:"Reclamação e cliente irritado: casos para chamar um vendedor na hora.",set:{"Cliente":"Marcos · comprou ontem (pelo histórico)","Pedido":"Peça errada na compra de ontem","Prioridade":"Alta · reclamação"},st:"urgent"},
+  {w:"b",x:"Sinto muito pelo transtorno. Vou chamar um vendedor agora para resolver isso com você.",t:"14:05",n:"Não discute nem tenta resolver sozinho. Pede desculpas e chama alguém logo.",set:{"Motivo da passagem":"Reclamação · cliente irritado"}},
+  {w:"b",x:"Enquanto ele chega, se puder, mande o número da nota ou uma foto da peça que recebeu.",t:"14:05",n:"Adianta o que o vendedor vai precisar, sem fazer o cliente esperar por isso."},
+  {w:"c",k:"photo",x:"Nota 4812. Pedi M8 e veio isso",t:"14:06",set:{"Nota fiscal":"4812","Pedido":"Pediu M8 e recebeu outra peça"}},
+  {w:"sys",x:"Conversa passada para Júlio · marcada como urgente"},
+  {w:"a",who:"Júlio",x:"Boa tarde! Aqui é o Júlio. Peço desculpas pelo erro. Já separei o M8 certo; pode trazer a peça errada ou combinamos a troca na entrega.",t:"14:08",n:"O vendedor já entra com a nota e a foto em mãos.",st:"human"}
+]},
+{ id:"fora", label:"Fora do horário", hint:"19:40",
+  contact:["Mac Solda","conta comercial","MS"],
+  fields:[["Recebida em"],["Pedido",1],["Situação",1],["Conta nas métricas",1]],
+  steps:[
+  {w:"sys",cls:"day",x:"Hoje"},
+  {w:"c",x:"Boa noite, tem disco de corte de 7 polegadas?",t:"19:40",set:{"Recebida em":"Hoje, 19:40","Pedido":"Disco de corte 7\""},n:"Mensagem chega depois das 17h."},
+  {w:"b",x:"Boa noite! Aqui é o assistente virtual da Mac Solda. Nosso atendimento é das 7h às 17h. Sua mensagem ficou registrada e um vendedor responde quando a loja abrir.",t:"19:40",n:"Fora do horário, o assistente só avisa o horário, como a loja pediu. Não faz pré-atendimento e não promete hora para a resposta.",set:{"Situação":"Na fila da manhã"},st:"wait"},
+  {w:"sys",cls:"day",x:"Amanhã"},
+  {w:"sys",x:"07:00 · loja aberta · conversa no topo da fila"},
+  {w:"a",who:"Júlio",x:"Bom dia! Aqui é o Júlio, da Mac Solda. Temos disco de corte 7\" sim. Quantas unidades você precisa?",t:"07:04",n:"De manhã a conversa aparece no topo da fila, para ninguém esquecer.",set:{"Situação":"Respondida às 07:04"},st:"human"},
+  {w:"sys",x:"Se ninguém responder, ela entra em \"clientes não atendidos\" no relatório"},
+  {w:"c",x:"Bom dia, preciso de 10",t:"07:10",set:{"Conta nas métricas":"Tempo de resposta e não atendidos"},n:"Tudo isso entra no relatório do mês: tempo de resposta e clientes não atendidos."}
+]},
+{ id:"grande", label:"Pedido grande", hint:"08:20",
+  contact:["Mac Solda","conta comercial","MS"],
+  fields:[["Cliente"],["Empresa"],["Tipo de cliente"],["Pedido",1],["Pagamento"],["Entrega"],["Motivo da passagem",1]],
+  steps:[
+  {w:"sys",cls:"day",x:"Hoje"},
+  {w:"c",x:"Bom dia. Preciso de orçamento: 500 chumbadores 3/8 e 300 barras roscadas 1/2. Pagamento faturado, boleto 28 dias.",t:"08:20",set:{"Pedido":"500 chumbadores 3/8 · 300 barras roscadas 1/2","Pagamento":"Faturado · boleto 28 dias"},n:"A mensagem já traz itens, medidas e quantidades."},
+  {w:"b",x:"Bom dia! Aqui é o assistente virtual da Mac Solda. Recebi seu orçamento. Para passar ao vendedor: qual é o seu nome, a empresa, e a entrega seria aqui na cidade?",t:"08:20",n:"Pedido grande vai direto para um vendedor. O assistente só pega o que falta para o resumo.",st:"bot"},
+  {w:"c",x:"Fernanda, Construtora Horizonte. Entrega na obra, aqui na cidade.",t:"08:22",set:{"Cliente":"Fernanda","Empresa":"Construtora Horizonte","Tipo de cliente":"Construtora","Entrega":"Obra, na cidade"},n:"A entrega é na cidade, então a loja atende."},
+  {w:"b",x:"Obrigado, Fernanda. Seu orçamento foi passado para um vendedor, que confirma valores, condições e entrega por aqui.",t:"08:22",n:"Não fala de desconto nem de prazo de entrega. Isso fica com o vendedor.",set:{"Motivo da passagem":"Pedido grande · faturado"},st:"human"},
+  {w:"sys",x:"Conversa passada para um vendedor · marcada como pedido grande"},
+  {w:"a",who:"Júlio",x:"Bom dia, Fernanda. Estou montando o orçamento e te envio em PDF em seguida.",t:"08:30"}
+]},
+{ id:"relatorio", label:"Relatório do mês", hint:"mensal",
+  contact:["Vendedores Mac Solda","grupo · 3 participantes","VM"],
+  panelKicker:"Aprendizado do assistente", panelTitle:"Respostas para o gerente aprovar",
+  fields:[["Nova resposta 1",1],["Nova resposta 2",1],["Situação",1]],
+  steps:[
+  {w:"sys",cls:"day",x:"1º de dezembro"},
+  {w:"b",x:"Relatório de novembro · WhatsApp da Mac Solda\n\nAtendimentos: 742\nClientes não atendidos: 9\nTempo médio até a 1ª resposta: 4 s (assistente) · 6 min (vendedor)\n\nProdutos mais procurados:\n1. Parafuso sextavado\n2. Disco de corte\n3. Barra roscada\n4. Chumbador\n5. Eletrodo",t:"08:00",n:"Todo mês, os vendedores recebem o relatório numa mensagem de WhatsApp.",st:"bot"},
+  {w:"b",x:"Também tem 2 respostas novas, aprendidas com os vendedores, esperando aprovação do gerente.",t:"08:00",n:"O assistente aprende com o que os vendedores respondem, mas nada novo entra sem o gerente aprovar.",set:{"Nova resposta 1":"\"Vocês cortam barra roscada no tamanho?\" → \"Sim, cortamos na hora, no balcão.\"","Nova resposta 2":"\"Tem estacionamento?\" → \"Sim, em frente à loja.\"","Situação":"Aguardando o gerente"},st:"wait"},
+  {w:"a",who:"Gerente",x:"Aprovo a 1 e a 2.",t:"08:41",set:{"Situação":"Aprovadas · o assistente já usa"},st:"ok",n:"Aprovadas, as respostas passam a valer. Preço, prazo e desconto nunca entram nessa lista."}
+]}
+];
+
+const $=id=>document.getElementById(id);
+let sc=S[0], i=0;
+const esc=s=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+
+function bubble(m){
+  if(m.w==="sys") return `<div class="sys ${m.cls||""}">${esc(m.x)}</div>`;
+  let who = m.w==="b" ? `<span class="who">Assistente virtual</span>` : m.w==="a" ? `<span class="who">${esc(m.who)}</span>` : "";
+  let body="";
+  if(m.k==="photo") body+=BOLT;
+  if(m.k==="audio") body+=`<div class="audio"><i>&#9654;</i><div class="wave">${[6,12,18,9,15,20,8,14,19,10,6,13,17,9,5,12,16,8].map(h=>`<s style="height:${h}px"></s>`).join("")}</div><span style="font-size:.72rem">${m.d}</span></div><span class="tr">Transcrição: ${esc(m.tr)}</span>`;
+  if(m.x) body+=esc(m.x).replace(/\n/g,"<br>");
+  return `<div class="msg ${m.w}">${who}${body}<span class="t">${m.t||""}</span></div>`;
+}
+
+const ST={bot:["st-bot","Assistente atendendo"],human:["st-human","Com o vendedor"],wait:["st-wait","Aguardando"],urgent:["st-urgent","Urgente · chamando vendedor"],ok:["st-bot","Aprovado pelo gerente"]};
+
+function render(typing){
+  const shown=sc.steps.slice(0,i);
+  $("chat").innerHTML=shown.map(bubble).join("")+(typing?`<div class="typing" aria-label="digitando"><span></span><span></span><span></span></div>`:"");
+  $("chat").scrollTop=$("chat").scrollHeight;
+  const data={}; let st="bot"; let last={};
+  shown.forEach((m,k)=>{ if(m.set){Object.assign(data,m.set); if(k===i-1) last=m.set;} if(m.st) st=m.st; });
+  $("fields").innerHTML=sc.fields.map(([f,wide])=>{
+    const v=data[f]; return `<div class="f ${v?"":"empty"} ${wide?"wide":""} ${last[f]?"flash":""}"><dt>${f}</dt><dd>${v?esc(v):"ainda não informado"}</dd></div>`;
+  }).join("");
+  const [c,t]=ST[st]; $("status").className="status "+c; $("status").textContent=t;
+  const notes=shown.filter(m=>m.n);
+  const lastNote=[...shown].reverse().find(m=>m.n);
+  $("notes").innerHTML=notes.length?notes.map(m=>`<li class="${m===lastNote?"now":""}">${esc(m.n)}</li>`).join(""):`<li class="empty">Aperte a seta para a direita ou clique na conversa para começar.</li>`;
+  $("notes").scrollTop=$("notes").scrollHeight;
+  $("prog").textContent=`Mensagem ${i} de ${sc.steps.length}`;
+  $("back").disabled=i===0; $("next").disabled=i>=sc.steps.length;
+}
+
+function go(d){ const n=Math.max(0,Math.min(sc.steps.length,i+d)); if(n!==i){i=n;render();} }
+$("next").onclick=()=>go(1);
+$("back").onclick=()=>go(-1);
+$("reset").onclick=()=>{ i=0; render(); };
+$("chat").onclick=()=>go(1);
+document.addEventListener("keydown",e=>{
+  if(e.altKey||e.ctrlKey||e.metaKey) return;
+  const k=S.indexOf(sc);
+  if(["ArrowRight","PageDown"," ","Enter"].includes(e.key)){ if(e.key==="Enter"&&e.target.closest("button")) return; e.preventDefault(); go(1); }
+  else if(["ArrowLeft","PageUp","Backspace"].includes(e.key)){ e.preventDefault(); go(-1); }
+  else if(e.key==="ArrowDown"){ e.preventDefault(); pick(S[(k+1)%S.length]); }
+  else if(e.key==="ArrowUp"){ e.preventDefault(); pick(S[(k-1+S.length)%S.length]); }
+  else if(e.key==="Home") { i=0; render(); }
+  else if(e.key==="End") { i=sc.steps.length; render(); }
+  else if(/^[1-9]$/.test(e.key)&&S[e.key-1]) pick(S[e.key-1]);
+});
+
+function pick(s){
+  sc=s; i=0;
+  const [n,sub,av]=s.contact; $("chatName").textContent=n; $("chatSub").textContent=sub; $("av").textContent=av;
+  $("panelKicker").textContent=s.panelKicker||"Painel do vendedor";
+  $("panelTitle").textContent=s.panelTitle||"Resumo da conversa";
+  document.querySelectorAll("#tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.id===s.id));
+  render();
+}
+$("tabs").innerHTML=S.map(s=>`<li><button role="tab" data-id="${s.id}">${s.label}<small>${s.hint}</small></button></li>`).join("");
+document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>pick(S.find(s=>s.id===b.dataset.id)));
+pick(S[0]);
+</script>
+</body>
+</html>

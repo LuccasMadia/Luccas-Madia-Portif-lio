@@ -2,9 +2,12 @@
   "rewrites": [
     { "source": "/MacSolda", "destination": "/MacSolda/index.html" },
     { "source": "/MacSolda/", "destination": "/MacSolda/index.html" },
+    { "source": "/macsolda-teste", "destination": "/macsolda-teste/index.html" },
+    { "source": "/macsolda-teste/", "destination": "/macsolda-teste/index.html" },
     { "source": "/(.*)", "destination": "/index.html" }
   ],
   "redirects": [
-    { "source": "/macsolda", "destination": "/MacSolda", "permanent": false }
+    { "source": "/macsolda", "destination": "/MacSolda", "permanent": false },
+    { "source": "/MacSolda-teste", "destination": "/macsolda-teste", "permanent": false }
   ]
 }
