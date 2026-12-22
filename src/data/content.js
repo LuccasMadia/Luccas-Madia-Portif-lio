@@ -2,6 +2,8 @@
 
 import canecasDemo from '../assets/projects/canecas/canecas-demo.webm';
 import canecasInicio from '../assets/projects/canecas/canecas-00-inicio.png';
+import divinityDemo from '../assets/projects/divinity/divinity-demo.webm';
+import divinityPoster from '../assets/projects/divinity/divinity-poster.jpg';
 import pingouDemo from '../assets/projects/pingou/pingou-demo.webm';
 import pingouPoster from '../assets/projects/pingou/pingou-poster.jpg';
 
@@ -94,6 +96,18 @@ export const projects = [
     status: 'Em funcionamento',
     video: canecasDemo,
     cover: canecasInicio,
+  },
+  {
+    id: 'proj-5',
+    title: 'Divinity',
+    description:
+      'Catálogo online para uma loja de roupas fictícia, criado como vitrine do tipo de trabalho que faço: cada peça muda a cor do site, as coleções se abrem conforme a página desce e o pedido sai pronto no WhatsApp.',
+    category: 'E-commerce',
+    stack: ['Next.js', 'React', 'Tailwind CSS'],
+    status: 'Em funcionamento',
+    video: divinityDemo,
+    poster: divinityPoster,
+    liveUrl: 'https://divinity-catalogo.vercel.app/',
   },
   {
     id: 'proj-2',

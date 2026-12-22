@@ -41,7 +41,7 @@ Software sob medida para negócios locais, feito com visão de gestão: o mesmo 
 
 ## Evidence on Hand
 
-- Projetos reais em `src/data/content.js`: Canecas da Dri (sistema de estoque, com vídeo), Rango do Bicho (site e catálogo), Popy (landing page), Sorveteria Pingou (cardápio digital fictício, declarado como vitrine).
+- Projetos reais em `src/data/content.js`: Canecas da Dri (sistema de estoque, com vídeo), Rango do Bicho (site e catálogo), Popy (landing page), Sorveteria Pingou (cardápio digital fictício, declarado como vitrine), Divinity (catálogo de loja de roupas fictícia, declarado como vitrine).
 - Fotos e depoimentos em vídeo de clientes com placa NFC em `src/assets/clientes/`: House Hamburgueria (vídeo), Real Assessoria (2 fotos), Leo Espetos (vídeo).
 - 2 avaliações do Google, nota 5,0 (Janaina Souza e Janaina Vilela, novembro de 2026).
 - Não existem: números de resultado, métricas de clientes, preços públicos, outros depoimentos. Nada disso pode ser inventado.

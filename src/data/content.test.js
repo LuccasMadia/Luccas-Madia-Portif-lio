@@ -45,6 +45,17 @@ describe('content data', () => {
     });
   });
 
+  it('mostra a Divinity na página inicial, com vídeo, capa e link do site', () => {
+    const divinity = projects.slice(0, 5).find((project) => project.title === 'Divinity');
+    expect(divinity).toMatchObject({
+      category: 'E-commerce',
+      liveUrl: 'https://divinity-catalogo.vercel.app/',
+      video: expect.stringContaining('divinity-demo'),
+      poster: expect.stringContaining('divinity-poster'),
+    });
+    expect(new Set(projects.map((project) => project.id)).size).toBe(projects.length);
+  });
+
   it('exports non-empty skill categories with items', () => {
     expect(skills.length).toBeGreaterThan(0);
     skills.forEach((group) => {
